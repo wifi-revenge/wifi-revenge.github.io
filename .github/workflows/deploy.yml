@@ -58,7 +58,7 @@ jobs:
                   "${HOME}/.local/dart-sass/sass" --version
 
             - name: Build
-              run: hugo --minify --gc
+              run: hugo --minify --gc && bash .github/scripts/redirect-blog.sh public https://wifi-revenge.github.io
 
             - name: Deploy 🚀
               uses: JamesIves/github-pages-deploy-action@v4
