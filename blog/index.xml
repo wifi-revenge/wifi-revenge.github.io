@@ -1,0 +1,1677 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Nethunter</title><link>https://wifi-revenge.github.io/</link><description>Recent content on Nethunter</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Wed, 24 Jun 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://wifi-revenge.github.io/index.xml" rel="self" type="application/rss+xml"/><item><title>Come capire se qualcuno ti segue analizzando le reti Wi-Fi</title><link>https://wifi-revenge.github.io/p/come-capire-se-qualcuno-ti-segue-analizzando-le-reti-wi-fi/</link><pubDate>Wed, 24 Jun 2026 00:00:00 +0000</pubDate><guid>https://wifi-revenge.github.io/p/come-capire-se-qualcuno-ti-segue-analizzando-le-reti-wi-fi/</guid><description>&lt;img src="https://wifi-revenge.github.io/p/come-capire-se-qualcuno-ti-segue-analizzando-le-reti-wi-fi/stalk.jpg" alt="Featured image of post Come capire se qualcuno ti segue analizzando le reti Wi-Fi" /&gt;&lt;h1 id="chasing-your-tail--come-capire-se-qualcuno-ti-segue-analizzando-le-reti-wi-fi"&gt;Chasing Your Tail – Come capire se qualcuno ti segue analizzando le reti Wi-Fi
+&lt;/h1&gt;&lt;p&gt;Chasing Your Tail è uno strumento progettato per analizzare dati provenienti da Kismet e aiutare a comprendere la presenza e la persistenza dei dispositivi Wi-Fi nell’ambiente nel tempo.&lt;/p&gt;
+&lt;p&gt;Il progetto nasce con l’obiettivo di osservare come i dispositivi radio compaiono e si ripresentano nel tempo, utilizzando una suddivisione temporale dei dati raccolti.&lt;/p&gt;
+&lt;p&gt;🔍 Come funziona&lt;/p&gt;
+&lt;p&gt;Lo strumento organizza i dispositivi rilevati in finestre temporali progressive:&lt;/p&gt;
+&lt;p&gt;Current (rilevati in tempo reale)&lt;/p&gt;
+&lt;p&gt;5–10 minuti fa&lt;/p&gt;
+&lt;p&gt;10–15 minuti fa&lt;/p&gt;
+&lt;p&gt;15–20 minuti fa&lt;/p&gt;
+&lt;p&gt;Questo permette di analizzare la continuità dei dispositivi nel tempo e individuare eventuali pattern di presenza ripetuta.&lt;/p&gt;
+&lt;h2 id="-probe-wi-fi-e-comportamento-dei-dispositivi"&gt;📡 Probe Wi-Fi e comportamento dei dispositivi
+&lt;/h2&gt;&lt;p&gt;I dispositivi Wi-Fi inviano periodicamente probe request, ovvero richieste automatiche utilizzate per cercare reti disponibili nell’ambiente circostante&lt;/p&gt;
+&lt;p&gt;Questi dati vengono utilizzati per osservare:&lt;/p&gt;
+&lt;p&gt;l’attività radio dei dispositivi
+la frequenza con cui vengono inviate le richieste di rete
+la ripetizione nel tempo dello stesso MAC address&lt;/p&gt;
+&lt;h2 id="-interpretazione-dei-dati"&gt;🧠 Interpretazione dei dati
+&lt;/h2&gt;&lt;p&gt;L’analisi non identifica persone, ma dispositivi Wi-Fi.&lt;/p&gt;
+&lt;p&gt;Un dispositivo può essere considerato “persistente” quando appare in più finestre temporali consecutive.&lt;/p&gt;
+&lt;p&gt;In uno scenario reale, una persona che si sposta tende spesso a portare con sé uno o più dispositivi che emettono segnali radio, come smartphone, smartwatch, tablet, dispositivi Bluetooth o altri apparati wireless.&lt;/p&gt;
+&lt;p&gt;È importante considerare che:&lt;/p&gt;
+&lt;p&gt;i dispositivi moderni utilizzano MAC randomizzati
+la presenza di un MAC non equivale all’identificazione di una persona
+l’ambiente Wi-Fi può contenere numerosi dispositivi simultaneamente&lt;/p&gt;
+&lt;h2 id="-analisi-dei-pattern-di-mobilità"&gt;📊 Analisi dei pattern di mobilità
+&lt;/h2&gt;&lt;p&gt;Un concetto interessante, discusso anche da esperti di digital forensics durante conferenze come Black Hat USA 2022, riguarda l’analisi della presenza dei dispositivi Wi-Fi nel tempo e in luoghi differenti.&lt;/p&gt;
+&lt;p&gt;L’idea è semplice: quando lo stesso dispositivo viene rilevato in ambienti diversi nel tempo — ad esempio in un bar, poi in un altro punto della città e successivamente in una nuova posizione — è possibile osservare una continuità di presenza che può evidenziare pattern di movimento o comportamento ricorrente.&lt;/p&gt;
+&lt;p&gt;Questo tipo di analisi non punta a identificare individui, ma a studiare le tracce radio lasciate dai dispositivi e la loro persistenza nello spazio e nel tempo.&lt;/p&gt;
+&lt;p&gt;In contesti di analisi della sicurezza wireless, un singolo individuo può operare più dispositivi contemporaneamente.&lt;/p&gt;
+&lt;p&gt;Ad esempio, un attore sul campo può utilizzare telefoni, tablet o dispositivi di monitoraggio, ognuno dei quali genera una firma radio unica nell’ambiente Wi-Fi.&lt;/p&gt;
+&lt;p&gt;Queste firme, pur non identificando direttamente una persona, possono risultare persistenti o ricorrenti nel tempo e nello spazio, permettendo l’osservazione di pattern di attività multi-dispositivo.&lt;/p&gt;
+&lt;h2 id="-setup-di-test-utilizzato"&gt;🧪 Setup di test utilizzato
+&lt;/h2&gt;&lt;p&gt;Per validare il comportamento dello strumento sono stati utilizzati due ambienti differenti.&lt;/p&gt;
+&lt;h2 id="-mobile-test-environment-kali-nethunter"&gt;📱 Mobile test environment (Kali NetHunter)
+&lt;/h2&gt;&lt;p&gt;Questo è il mio setup principale, che utilizzo dal 2014. È una soluzione mobile che posso portare sempre con me, anche in tasca, mantenendo capacità di analisi in mobilità.&lt;/p&gt;
+&lt;p&gt;Il primo setup è basato su un telefono e un’antenna collegata a un Nexus 6P con Kali NetHunter, utilizzato come piattaforma mobile per l’analisi del traffico Wi-Fi.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://wifi-revenge.github.io/p/come-capire-se-qualcuno-ti-segue-analizzando-le-reti-wi-fi/nexus.jpg"
+width="720"
+height="1222"
+srcset="https://wifi-revenge.github.io/p/come-capire-se-qualcuno-ti-segue-analizzando-le-reti-wi-fi/nexus_hu_597474f90bb29cc.jpg 480w, https://wifi-revenge.github.io/p/come-capire-se-qualcuno-ti-segue-analizzando-le-reti-wi-fi/nexus_hu_21025dd2203a4180.jpg 1024w"
+loading="lazy"
+class="gallery-image"
+data-flex-grow="58"
+data-flex-basis="141px"
+&gt;&lt;/p&gt;
+&lt;p&gt;Configurazione
+Dispositivo: Nexus 6P
+Sistema: Kali NetHunter
+Adattatore Wi-Fi (monitor mode): TP-Link TL-WN722N v1
+Cavo: OTG
+GPS: (facoltativo)
+Adattatore Bluetooth: (facoltativo)&lt;/p&gt;
+&lt;h2 id="-embedded-test-environment-hackberry-pi-5"&gt;🧩 Embedded test environment (Hackberry Pi 5)
+&lt;/h2&gt;&lt;p&gt;Il secondo setup utilizza un sistema embedded basato su Raspberry Pi 5:&lt;/p&gt;
+&lt;p&gt;👉 Hackberry Pi 5&lt;/p&gt;
+&lt;p&gt;Configurazione:&lt;/p&gt;
+&lt;p&gt;Raspberry Pi 5&lt;/p&gt;
+&lt;p&gt;interfaccia Wi-Fi in monitor mode: L&amp;rsquo;Alfa AWUS036NHA&lt;/p&gt;
+&lt;p&gt;gps (facoltativo)
+antenna bluethoot (facoltativo)&lt;/p&gt;
+&lt;h2 id="-scopo-del-setup-combinato"&gt;🔬 Scopo del setup combinato
+&lt;/h2&gt;&lt;p&gt;L’utilizzo di due ambienti differenti consente di:&lt;/p&gt;
+&lt;p&gt;confrontare dati in mobilità vs statico
+osservare la persistenza dei dispositivi nel tempo
+validare la consistenza delle rilevazioni Wi-Fi&lt;/p&gt;
+&lt;p&gt;Dopo aver installato e configurato correttamente Kismet e Chasing Your Tail, è possibile avviare il sistema per iniziare la raccolta e l’analisi dei dati Wi-Fi in tempo reale.&lt;/p&gt;
+&lt;p&gt;Una volta attivo, lo strumento inizia a correlare i dispositivi rilevati con le finestre temporali definite, permettendo di osservare la loro presenza e persistenza nel tempo.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://wifi-revenge.github.io/p/come-capire-se-qualcuno-ti-segue-analizzando-le-reti-wi-fi/kismet.png"
+width="2232"
+height="1670"
+srcset="https://wifi-revenge.github.io/p/come-capire-se-qualcuno-ti-segue-analizzando-le-reti-wi-fi/kismet_hu_df7b3c15cfd20050.png 480w, https://wifi-revenge.github.io/p/come-capire-se-qualcuno-ti-segue-analizzando-le-reti-wi-fi/kismet_hu_b8fba20f269bbe5e.png 1024w"
+loading="lazy"
+class="gallery-image"
+data-flex-grow="133"
+data-flex-basis="320px"
+&gt;&lt;/p&gt;
+&lt;p&gt;python3 chasing_your_tail.py&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://wifi-revenge.github.io/p/come-capire-se-qualcuno-ti-segue-analizzando-le-reti-wi-fi/chasing.png"
+width="2228"
+height="1670"
+srcset="https://wifi-revenge.github.io/p/come-capire-se-qualcuno-ti-segue-analizzando-le-reti-wi-fi/chasing_hu_87c7b2ed2d93f90a.png 480w, https://wifi-revenge.github.io/p/come-capire-se-qualcuno-ti-segue-analizzando-le-reti-wi-fi/chasing_hu_1c6236e048a31b62.png 1024w"
+loading="lazy"
+class="gallery-image"
+data-flex-grow="133"
+data-flex-basis="320px"
+&gt;
+Dopo l’avvio, lo script inizia l’analisi in tempo reale dei dati provenienti da Kismet.&lt;/p&gt;
+&lt;p&gt;Durante l’utilizzo, è possibile collegarsi anche alla Kismet GUI per la visualizzazione in tempo reale delle reti rilevate.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://wifi-revenge.github.io/p/come-capire-se-qualcuno-ti-segue-analizzando-le-reti-wi-fi/gui.png"
+width="3830"
+height="1834"
+srcset="https://wifi-revenge.github.io/p/come-capire-se-qualcuno-ti-segue-analizzando-le-reti-wi-fi/gui_hu_f1d69e2a57d901bb.png 480w, https://wifi-revenge.github.io/p/come-capire-se-qualcuno-ti-segue-analizzando-le-reti-wi-fi/gui_hu_4a38d8e2beac601c.png 1024w"
+loading="lazy"
+class="gallery-image"
+data-flex-grow="208"
+data-flex-basis="501px"
+&gt;&lt;/p&gt;
+&lt;p&gt;Successivamente è possibile eseguire lo script di analisi post-cattura tramite python3 surveillance_analyzer.py, che elabora i dati raccolti e genera i report finali.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://wifi-revenge.github.io/p/come-capire-se-qualcuno-ti-segue-analizzando-le-reti-wi-fi/surveillance.png"
+width="2612"
+height="1555"
+srcset="https://wifi-revenge.github.io/p/come-capire-se-qualcuno-ti-segue-analizzando-le-reti-wi-fi/surveillance_hu_b72493c2493d489a.png 480w, https://wifi-revenge.github.io/p/come-capire-se-qualcuno-ti-segue-analizzando-le-reti-wi-fi/surveillance_hu_1b7340019df0fde2.png 1024w"
+loading="lazy"
+class="gallery-image"
+data-flex-grow="167"
+data-flex-basis="403px"
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://wifi-revenge.github.io/p/come-capire-se-qualcuno-ti-segue-analizzando-le-reti-wi-fi/cat.png"
+width="2513"
+height="1668"
+srcset="https://wifi-revenge.github.io/p/come-capire-se-qualcuno-ti-segue-analizzando-le-reti-wi-fi/cat_hu_b37cb15e0716e0e9.png 480w, https://wifi-revenge.github.io/p/come-capire-se-qualcuno-ti-segue-analizzando-le-reti-wi-fi/cat_hu_8c3936f0d608e4df.png 1024w"
+loading="lazy"
+class="gallery-image"
+data-flex-grow="150"
+data-flex-basis="361px"
+&gt;&lt;/p&gt;
+&lt;p&gt;Recenti: ultimi 5 minuti – minacce immediate&lt;/p&gt;
+&lt;p&gt;Medio: 5–10 minuti fa – definizione dei modelli di attività&lt;/p&gt;
+&lt;p&gt;Vecchio: 10–15 minuti fa – conferma della persistenza&lt;/p&gt;
+&lt;p&gt;Più vecchio: 15–20 minuti fa – monitoraggio di lungo periodo&lt;/p&gt;
+&lt;h2 id="riepilogo"&gt;Riepilogo
+&lt;/h2&gt;&lt;p&gt;In questo tutorial abbiamo visto come utilizzare Chasing Your Tail – NG per analizzare la presenza e la persistenza dei dispositivi Wi-Fi nel tempo, sfruttando l’integrazione con Kismet e la suddivisione in finestre temporali, anche con l’obiettivo di evidenziare eventuali pattern utili a comprendere la mobilità dei dispositivi e la loro ricorrenza nell’ambiente, contribuendo ad analisi che, in determinati scenari, possono anche aiutarti a capire se qualcuno ti sta seguendo o se un dispositivo si ripresenta in modo continuo nel tempo.&lt;/p&gt;
+&lt;p&gt;Grazie per la lettura.&lt;/p&gt;</description></item><item><title>Pentesting Wi-Fi mobile a lunga distanza</title><link>https://wifi-revenge.github.io/p/pentesting-wi-fi-mobile-a-lunga-distanza/</link><pubDate>Sun, 19 Oct 2025 00:00:00 +0000</pubDate><guid>https://wifi-revenge.github.io/p/pentesting-wi-fi-mobile-a-lunga-distanza/</guid><description>&lt;h1 id="pentesting-wi-fi-mobile-a-lunga-distanza"&gt;Pentesting Wi-Fi mobile a lunga distanza 
+&lt;/h1&gt;&lt;p&gt;&lt;img src="https://wifi-revenge.github.io/p/pentesting-wi-fi-mobile-a-lunga-distanza/nexus.jpg"
+width="8000"
+height="6000"
+srcset="https://wifi-revenge.github.io/p/pentesting-wi-fi-mobile-a-lunga-distanza/nexus_hu_51f88daefb4c9f81.jpg 480w, https://wifi-revenge.github.io/p/pentesting-wi-fi-mobile-a-lunga-distanza/nexus_hu_81b83a4ffcb74ae0.jpg 1024w"
+loading="lazy"
+class="gallery-image"
+data-flex-grow="133"
+data-flex-basis="320px"
+&gt;&lt;/p&gt;
+&lt;h1 id="test-sul-campo-strumenti-e-metodologia"&gt;Test sul campo: strumenti e metodologia
+&lt;/h1&gt;&lt;p&gt;Per i test descritti in questo articolo ho utilizzato strumenti di scansione consolidati (Kismet e airodump-ng) combinati con un setup mobile basato su Kali NetHunter. L&amp;rsquo;obiettivo era effettuare una ricognizione non invasiva delle reti visibili e verificare la massima distanza di rilevamento in condizioni reali.&lt;/p&gt;
+&lt;h2 id="hardware-e-componenti-usati"&gt;Hardware e componenti usati:
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Dispositivo:&lt;/strong&gt; Nexus 6P con Kali NetHunter installato.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Collegamento:&lt;/strong&gt; cavo USB‑C OTG.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Adattatore Wi‑Fi USB:&lt;/strong&gt; TP‑Link TL‑WN722N V1 (chipset compatibile con modalità monitor/injection nelle versioni V1).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Antenna:&lt;/strong&gt; antenna direzionale&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;img src="https://wifi-revenge.github.io/p/pentesting-wi-fi-mobile-a-lunga-distanza/intro.jpg"
+width="5716"
+height="7999"
+srcset="https://wifi-revenge.github.io/p/pentesting-wi-fi-mobile-a-lunga-distanza/intro_hu_9a47f0d661bef41f.jpg 480w, https://wifi-revenge.github.io/p/pentesting-wi-fi-mobile-a-lunga-distanza/intro_hu_bbc7bd66aa280ea7.jpg 1024w"
+loading="lazy"
+class="gallery-image"
+data-flex-grow="71"
+data-flex-basis="171px"
+&gt;&lt;/p&gt;
+&lt;h2 id="software-usato"&gt;Software usato:
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Kismet&lt;/strong&gt; (per la raccolta passiva e la mappatura delle reti)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;airodump‑ng&lt;/strong&gt; (per liste SSID/BSSID e misurazioni RSSI)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;ol&gt;
+&lt;li&gt;Avvio delle sessioni di Kismet e airodump‑ng per la raccolta passiva delle reti visibili.&lt;/li&gt;
+&lt;li&gt;Confronto delle posizioni (coordinate o punti di riferimento) per concludere la distanza stimata&lt;/li&gt;
+&lt;li&gt;visualizzare le reti su wigle / google earth&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;&lt;img src="https://wifi-revenge.github.io/p/pentesting-wi-fi-mobile-a-lunga-distanza/double.png"
+width="3788"
+height="1422"
+srcset="https://wifi-revenge.github.io/p/pentesting-wi-fi-mobile-a-lunga-distanza/double_hu_8aad1bb1d60ccf32.png 480w, https://wifi-revenge.github.io/p/pentesting-wi-fi-mobile-a-lunga-distanza/double_hu_84fcf4ae3f0fba46.png 1024w"
+loading="lazy"
+class="gallery-image"
+data-flex-grow="266"
+data-flex-basis="639px"
+&gt;&lt;/p&gt;
+&lt;p&gt;Con l&amp;rsquo;antenna direzionale e il TL‑WN722N V1 sono riuscito a rilevare reti a oltre 4 km di distanza, verificandolo sia tramite la mappa di Wigle sia direttamente sul posto.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://wifi-revenge.github.io/p/pentesting-wi-fi-mobile-a-lunga-distanza/dist.png"
+width="2684"
+height="607"
+srcset="https://wifi-revenge.github.io/p/pentesting-wi-fi-mobile-a-lunga-distanza/dist_hu_b661870c38e45358.png 480w, https://wifi-revenge.github.io/p/pentesting-wi-fi-mobile-a-lunga-distanza/dist_hu_599c1090f40b9c4.png 1024w"
+loading="lazy"
+class="gallery-image"
+data-flex-grow="442"
+data-flex-basis="1061px"
+&gt;&lt;/p&gt;
+&lt;p&gt;continua &amp;hellip;&lt;/p&gt;</description></item><item><title>HackberryPi 5 &amp; HackberryPi Zero 2 W</title><link>https://wifi-revenge.github.io/p/hackberrypi-5-hackberrypi-zero-2-w/</link><pubDate>Sat, 18 Oct 2025 00:00:00 +0000</pubDate><guid>https://wifi-revenge.github.io/p/hackberrypi-5-hackberrypi-zero-2-w/</guid><description>&lt;img src="https://wifi-revenge.github.io/p/hackberrypi-5-hackberrypi-zero-2-w/hack.jpg" alt="Featured image of post HackberryPi 5 &amp; HackberryPi Zero 2 W" /&gt;&lt;p&gt;Fin da quando ho iniziato a smanettare con l’hardware e il software, ho sempre avuto un pallino: avere un computerino portatile tutto mio, compatto ma potente, da portare ovunque per sperimentare, testare e divertirsi con progetti di rete, radio e pentesting.&lt;/p&gt;
+&lt;p&gt;Negli anni ho provato di tutto: mini PC, notebook, single board computer di ogni tipo. Ho passato ore a cercare l’equilibrio tra prestazioni, consumi e portabilità — quel mix perfetto che permettesse di avere un laboratorio tascabile, pronto all’uso in qualsiasi momento.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://wifi-revenge.github.io/p/hackberrypi-5-hackberrypi-zero-2-w/hack.jpg"
+width="3072"
+height="4096"
+srcset="https://wifi-revenge.github.io/p/hackberrypi-5-hackberrypi-zero-2-w/hack_hu_db388c318e9ee722.jpg 480w, https://wifi-revenge.github.io/p/hackberrypi-5-hackberrypi-zero-2-w/hack_hu_a6a0edec83379ef6.jpg 1024w"
+loading="lazy"
+alt="pi5"
+class="gallery-image"
+data-flex-grow="75"
+data-flex-basis="180px"
+&gt;&lt;/p&gt;
+&lt;p&gt;Dalla teoria alla pratica&lt;/p&gt;
+&lt;p&gt;Tra adattatori, batterie powerbank e display portatili, ho costruito e smontato tanti piccoli sistemi, ma nessuno mi ha mai convinto del tutto.
+Ogni volta c’era qualcosa che mancava: troppi consumi, poca potenza, compatibilità limitata o semplicemente troppo ingombro.&lt;/p&gt;
+&lt;p&gt;A un certo punto, avevo addirittura iniziato a progettare un mio computer portatile personalizzato, con tre batterie da almeno 9000 mAh complessivi per garantire un’autonomia seria e una struttura compatta, modulare, pensata proprio per l’uso “sul campo”.
+Purtroppo, per motivi di tempo, quel progetto è rimasto in pausa… ma non è dimenticato.&lt;/p&gt;
+&lt;p&gt;L’arrivo dell’HackberryPi&lt;/p&gt;
+&lt;p&gt;E poi… ci siamo arrivati.
+Di recente mi sono finalmente deciso a fare un passo avanti serio e mi sono comprato un HackberryPi 5 e un HackberryPi Zero 2 W.
+Entrambi basati rispettivamente su Raspberry Pi 5 e Raspberry Pi Zero 2 W.
+Due piccole meraviglie di potenza e versatilità che, insieme, rappresentano esattamente ciò che cercavo da tempo: un sistema leggero, modulare e perfettamente adatto ai miei esperimenti con Wi-Fi, Bluetooth e SDR.&lt;/p&gt;
+&lt;p&gt;HackberryPi:
+Display : display TFT ad alta risoluzione da 4&amp;quot; 720X720 con funzione multi-touch.
+Tipo di batteria : 2 batterie 18650
+Durata della batteria : se utilizzato con 2 batterie 18650 da 3000 mAh, questo dispositivo può funzionare fino a 3-4 ore senza ricarica.
+Altoparlanti stereo integrati : questo dispositivo è integrato con altoparlanti Bluetooth integrati, puoi connetterti ad esso per riprodurre il suono.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://wifi-revenge.github.io/p/hackberrypi-5-hackberrypi-zero-2-w/5&amp;amp;2w.jpg"
+width="1800"
+height="2558"
+srcset="https://wifi-revenge.github.io/p/hackberrypi-5-hackberrypi-zero-2-w/5&amp;amp;2w_hu_7172b9af4d976de1.jpg 480w, https://wifi-revenge.github.io/p/hackberrypi-5-hackberrypi-zero-2-w/5&amp;amp;2w_hu_c859cc36dd7b0c5.jpg 1024w"
+loading="lazy"
+alt="pi5"
+class="gallery-image"
+data-flex-grow="70"
+data-flex-basis="168px"
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://wifi-revenge.github.io/p/hackberrypi-5-hackberrypi-zero-2-w/retro.jpg"
+width="1800"
+height="4000"
+srcset="https://wifi-revenge.github.io/p/hackberrypi-5-hackberrypi-zero-2-w/retro_hu_c4d559cf5167b97b.jpg 480w, https://wifi-revenge.github.io/p/hackberrypi-5-hackberrypi-zero-2-w/retro_hu_2ba0bac19affa540.jpg 1024w"
+loading="lazy"
+alt="pi5"
+class="gallery-image"
+data-flex-grow="45"
+data-flex-basis="108px"
+&gt;&lt;/p&gt;
+&lt;p&gt;continua &amp;hellip;&lt;/p&gt;</description></item><item><title>Links &amp; Contatti</title><link>https://wifi-revenge.github.io/links-contatti/</link><pubDate>Thu, 16 Oct 2025 00:00:00 +0000</pubDate><guid>https://wifi-revenge.github.io/links-contatti/</guid><description>&lt;h2&gt;📡 Wardriving&lt;/h2&gt;
+&lt;p&gt;Le mie statistiche e le reti wireless raccolte.&lt;/p&gt;
+&lt;h3&gt;WiGLE&lt;/h3&gt;
+&lt;a href="https://wigle.net" target="_blank" rel="noopener noreferrer"&gt;
+&lt;img
+src="https://wigle.net/bi/4NgJGmAYyTxrVfrUwmCRXQ.png"
+alt="WiGLE badge"
+style="max-width: 100%; height: auto;"
+&gt;
+&lt;/a&gt;
+&lt;h3&gt;WDGWars&lt;/h3&gt;
+&lt;p&gt;
+&lt;a href="https://wdgwars.pl/" target="_blank" rel="noopener noreferrer"&gt;
+WDGWars
+&lt;/a&gt;&lt;br&gt;
+🦁 Vuoi unirti al team? Team code: &lt;strong&gt;N_lq7FW236Gk&lt;/strong&gt;
+&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://wdgwars.pl/"&gt;&lt;img src="https://wdgwars.pl/card/1627-EXFURC3H.svg" alt="WDGWars card" width="480" height="200"&gt;&lt;/a&gt;&lt;/p&gt;</description></item><item><title>🛠️Manutenzione Console</title><link>https://wifi-revenge.github.io/manutenzione-console/</link><pubDate>Fri, 10 Oct 2025 00:00:00 +0000</pubDate><guid>https://wifi-revenge.github.io/manutenzione-console/</guid><description>&lt;h1 id="-manutenzione-console"&gt;🛠️ Manutenzione Console
+&lt;/h1&gt;&lt;p&gt;Effettuiamo interventi di pulizia, modifica e ottimizzazione completa per PS3, PS4, PS5 e anche Xbox e PC su richiesta.&lt;br&gt;
+Scegli il servizio e procedi al pagamento sicuro tramite PayPal:&lt;/p&gt;
+&lt;div style="display: flex; gap: 20px; flex-wrap: wrap;"&gt;
+&lt;!-- Servizio PS3/PS4 --&gt;
+&lt;div style="border: 2px solid #ccc; border-radius: 10px; padding: 20px; width: 300px; text-align: center;"&gt;
+&lt;h3&gt;❄️ Pulizia interna + sostituzione pasta termica PS3/PS4/xbox&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;Prezzo:&lt;/strong&gt; 30 €&lt;/p&gt;
+&lt;a class="bmc-button" target="_blank" href="https://paypal.me/CristianoGiannini/30?country.x=IT&amp;locale.x=it_IT" style="display: inline-flex; align-items: center; gap: 10px; background-color: #0070ba; color: white; padding: 10px 15px; border-radius: 5px; text-decoration: none;"&gt;
+&lt;img src="https://cdn.buymeacoffee.com/buttons/bmc-new-btn-logo.svg" alt="PayPal" style="height: 24px;"&gt;
+&lt;span&gt;Paga 30€&lt;/span&gt;
+&lt;/a&gt;
+&lt;/div&gt;
+&lt;!-- Servizio PS5 --&gt;
+&lt;div style="border: 2px solid #ccc; border-radius: 10px; padding: 20px; width: 300px; text-align: center;"&gt;
+&lt;h3&gt;⚙️ Pulizia interna + sostituzione metallo liquido PS5&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;Prezzo:&lt;/strong&gt; 50 €&lt;/p&gt;
+&lt;a class="bmc-button" target="_blank" href="https://paypal.me/CristianoGiannini/50?country.x=IT&amp;locale.x=it_IT" style="display: inline-flex; align-items: center; gap: 10px; background-color: #0070ba; color: white; padding: 10px 15px; border-radius: 5px; text-decoration: none;"&gt;
+&lt;img src="https://cdn.buymeacoffee.com/buttons/bmc-new-btn-logo.svg" alt="PayPal" style="height: 24px;"&gt;
+&lt;span&gt;Paga 50€&lt;/span&gt;
+&lt;/a&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;hr&gt;
+&lt;h2 id="heading"&gt;📦
+&lt;/h2&gt;&lt;p&gt;Dopo aver effettuato il pagamento, contattaci su &lt;strong&gt;Telegram&lt;/strong&gt; per confermare il servizio, la console e i dettagli della spedizione.&lt;br&gt;
+👉 &lt;a class="link" href="https://t.me/WIFIREVENGE" target="_blank" rel="noopener"
+&gt;@WIFIREVENGE&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;📍 Ti forniremo l’indirizzo di spedizione e le istruzioni per l’invio della tua console.&lt;/p&gt;
+&lt;p&gt;💬 In alternativa, puoi scriverci anche direttamente per domande o richieste personalizzate.&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;img src="https://wifi-revenge.github.io/manutenzione-console/ps41.jpg"
+width="6000"
+height="8000"
+srcset="https://wifi-revenge.github.io/manutenzione-console/ps41_hu_8f5527dd5e79111e.jpg 480w, https://wifi-revenge.github.io/manutenzione-console/ps41_hu_409a2cc1606e901f.jpg 1024w"
+loading="lazy"
+alt="ps4"
+class="gallery-image"
+data-flex-grow="75"
+data-flex-basis="180px"
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://wifi-revenge.github.io/manutenzione-console/ps42.jpg"
+width="6000"
+height="8000"
+srcset="https://wifi-revenge.github.io/manutenzione-console/ps42_hu_fd3fc82aac0db7f3.jpg 480w, https://wifi-revenge.github.io/manutenzione-console/ps42_hu_e8b69a42d3caa69.jpg 1024w"
+loading="lazy"
+alt="ps4"
+class="gallery-image"
+data-flex-grow="75"
+data-flex-basis="180px"
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://wifi-revenge.github.io/manutenzione-console/ps4.jpg"
+width="8000"
+height="6000"
+srcset="https://wifi-revenge.github.io/manutenzione-console/ps4_hu_9c074e15f0e7de79.jpg 480w, https://wifi-revenge.github.io/manutenzione-console/ps4_hu_6e6f7f4c47b7c49e.jpg 1024w"
+loading="lazy"
+alt="ps4"
+class="gallery-image"
+data-flex-grow="133"
+data-flex-basis="320px"
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://wifi-revenge.github.io/manutenzione-console/ps3.jpg"
+width="1080"
+height="1066"
+srcset="https://wifi-revenge.github.io/manutenzione-console/ps3_hu_424c9e77b01e5c34.jpg 480w, https://wifi-revenge.github.io/manutenzione-console/ps3_hu_a611a94fe81cc769.jpg 1024w"
+loading="lazy"
+alt="ps3"
+class="gallery-image"
+data-flex-grow="101"
+data-flex-basis="243px"
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://wifi-revenge.github.io/manutenzione-console/play3.jpg"
+width="1080"
+height="1074"
+srcset="https://wifi-revenge.github.io/manutenzione-console/play3_hu_b27be7186c383386.jpg 480w, https://wifi-revenge.github.io/manutenzione-console/play3_hu_9d716e6050724dab.jpg 1024w"
+loading="lazy"
+alt="ps3"
+class="gallery-image"
+data-flex-grow="100"
+data-flex-basis="241px"
+&gt;&lt;/p&gt;</description></item><item><title>Corsi</title><link>https://wifi-revenge.github.io/pen210/</link><pubDate>Sat, 20 Sep 2025 00:00:00 +0000</pubDate><guid>https://wifi-revenge.github.io/pen210/</guid><description>&lt;h1 id="wi-fi-hacking"&gt;Wi-Fi Hacking
+&lt;/h1&gt;&lt;p&gt;Coming soon&lt;/p&gt;
+&lt;p&gt;Un corso pratico di sicurezza wireless focalizzato sulla comprensione, analisi e valutazione delle reti Wi-Fi moderne attraverso metodologie reali e laboratori hands-on.&lt;/p&gt;
+&lt;h2 id="moduli-del-corso"&gt;Moduli del corso
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Fondamenti IEEE 802.11&lt;/li&gt;
+&lt;li&gt;Architettura delle reti wireless&lt;/li&gt;
+&lt;li&gt;Crittografia e autenticazione Wi-Fi&lt;/li&gt;
+&lt;li&gt;Linux Wireless Tools, driver e stack&lt;/li&gt;
+&lt;li&gt;Connessioni di rete manuali&lt;/li&gt;
+&lt;li&gt;Wireshark Essentials&lt;/li&gt;
+&lt;li&gt;Frame 802.11 e interazioni di rete&lt;/li&gt;
+&lt;li&gt;Aircrack-ng Essentials&lt;/li&gt;
+&lt;li&gt;Cracking degli hash di autenticazione&lt;/li&gt;
+&lt;li&gt;Attacchi alle reti WPS&lt;/li&gt;
+&lt;li&gt;Rogue Access Point&lt;/li&gt;
+&lt;li&gt;Attacchi a WPA/WPA2&lt;/li&gt;
+&lt;li&gt;Attacchi a WPA Enterprise&lt;/li&gt;
+&lt;li&gt;Attacchi a Captive Portal&lt;/li&gt;
+&lt;li&gt;bettercap Essentials&lt;/li&gt;
+&lt;li&gt;Kismet Essentials&lt;/li&gt;
+&lt;li&gt;Identificazione chipset e driver Wi-Fi&lt;/li&gt;
+&lt;li&gt;Wireless reconnaissance ed enumerazione&lt;/li&gt;
+&lt;li&gt;Sicurezza e modello WPA3&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="laboratori-pratici"&gt;Laboratori pratici
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Cattura e analisi del traffico wireless&lt;/li&gt;
+&lt;li&gt;Identificazione e fingerprinting degli Access Point&lt;/li&gt;
+&lt;li&gt;Analisi di autenticazione e crittografia&lt;/li&gt;
+&lt;li&gt;Metodologie di password auditing&lt;/li&gt;
+&lt;li&gt;Assessment di reti Enterprise&lt;/li&gt;
+&lt;li&gt;Analisi di ambienti WPA3&lt;/li&gt;
+&lt;li&gt;Raccolta evidenze e reporting tecnico&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="strumenti-utilizzati"&gt;Strumenti utilizzati
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Aircrack-ng&lt;/li&gt;
+&lt;li&gt;Hashcat&lt;/li&gt;
+&lt;li&gt;Wireshark&lt;/li&gt;
+&lt;li&gt;Kismet&lt;/li&gt;
+&lt;li&gt;bettercap&lt;/li&gt;
+&lt;li&gt;Utility Linux per il wireless e molti altri&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;a class="link" href="https://credentials.offsec.com/ab48b298-4e22-404a-ba97-c6af0a6a572f?utm_source=whatsapp&amp;amp;utm_medium=social" target="_blank" rel="noopener"
+&gt;oswp&lt;/a&gt;&lt;/p&gt;</description></item><item><title>Kali NetHunter: il laboratorio di pentesting in tasca</title><link>https://wifi-revenge.github.io/p/kali-nethunter-il-laboratorio-di-pentesting-in-tasca/</link><pubDate>Tue, 09 Sep 2025 00:00:00 +0000</pubDate><guid>https://wifi-revenge.github.io/p/kali-nethunter-il-laboratorio-di-pentesting-in-tasca/</guid><description>&lt;h1 id="kali-nethunter-il-laboratorio-di-pentesting-in-tasca"&gt;Kali NetHunter: il laboratorio di pentesting in tasca
+&lt;/h1&gt;&lt;p&gt;&lt;em&gt;Un tempo la situazione era diversa: le aziende di cybersecurity quasi non si vedevano. Nel 2014 ero quasi l’unico a girare per il paese con un telefono e un’antenna TP-Link TL-WN722N — io, il telefono e una piccola antenna, a curiosare reti e imparare sul campo. Oggi quel setup è molto più maturo: Kali NetHunter porta tutto quel potenziale direttamente sullo smartphone.&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;Quando si parla di &lt;strong&gt;hacking portatile&lt;/strong&gt;, il nome che spicca è senza dubbio &lt;strong&gt;Kali NetHunter&lt;/strong&gt;. Nato dal progetto Kali Linux di Offensive Security, NetHunter è la prima piattaforma &lt;strong&gt;open source di penetration testing per Android&lt;/strong&gt;. In pratica, trasforma il tuo smartphone in un laboratorio di sicurezza completo, con strumenti avanzati per testare reti, dispositivi wireless e molto altro.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://wifi-revenge.github.io/p/kali-nethunter-il-laboratorio-di-pentesting-in-tasca/neth.png"
+width="1440"
+height="2560"
+srcset="https://wifi-revenge.github.io/p/kali-nethunter-il-laboratorio-di-pentesting-in-tasca/neth_hu_6ab5ee00e45ad969.png 480w, https://wifi-revenge.github.io/p/kali-nethunter-il-laboratorio-di-pentesting-in-tasca/neth_hu_2e9324d2013231b7.png 1024w"
+loading="lazy"
+alt="wifite"
+class="gallery-image"
+data-flex-grow="56"
+data-flex-basis="135px"
+&gt;&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id="cosè-kali-nethunter"&gt;Cos’è Kali NetHunter?
+&lt;/h2&gt;&lt;p&gt;NetHunter è una versione personalizzata di &lt;strong&gt;Kali Linux ottimizzata per Android&lt;/strong&gt;. Si installa su dispositivi supportati (nativamente o tramite Magisk/Kernel personalizzati) e permette di eseguire:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Wireless Attacks&lt;/strong&gt;: supporto a modalità monitor e injection su schede Wi-Fi compatibili.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;USB HID attacks (BadUSB)&lt;/strong&gt;: il telefono si comporta come una tastiera/mouse e inietta comandi.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Evil AP (Access Point)&lt;/strong&gt;: creazione di hotspot malevoli per intercettare traffico.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Port scanning &amp;amp; exploitation&lt;/strong&gt; con tutti i tool classici di Kali.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;In sostanza, offre la potenza di Kali, ma con la portabilità e discrezione di uno smartphone.&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id="versioni-disponibili"&gt;Versioni disponibili
+&lt;/h2&gt;&lt;p&gt;NetHunter è disponibile in diverse varianti:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;NetHunter Rooted&lt;/strong&gt;: la versione completa, richiede root e un kernel custom.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;NetHunter Lite&lt;/strong&gt;: per chi non vuole ricompilare kernel, ma desidera i tool e l’interfaccia.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;NetHunter Rootless&lt;/strong&gt;: funziona senza root, più limitata ma ideale per iniziare.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h2 id="perché-usare-kali-nethunter"&gt;Perché usare Kali NetHunter?
+&lt;/h2&gt;&lt;p&gt;I vantaggi principali:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Portabilità&lt;/strong&gt;: puoi fare test direttamente dal telefono.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Integrazione&lt;/strong&gt;: HID attacks, MITM, sniffing, tutto in un unico dispositivo.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Open Source&lt;/strong&gt;: trasparente, mantenuto dalla community di Kali.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;È perfetto per &lt;strong&gt;ricercatori di sicurezza, pentester e appassionati&lt;/strong&gt;, ma richiede consapevolezza: come ogni strumento di pentesting, deve essere usato in &lt;strong&gt;ambito legale ed etico&lt;/strong&gt;.&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;&amp;ldquo;In un mio video su LinkedIn ho mostrato quanto sia rischioso utilizzare reti Wi-Fi aperte in centro: un malintenzionato può usare facilmente il proprio smartphone con Kali e ottenere gli stessi risultati grazie a questo tool.&amp;rdquo;&lt;/em&gt;&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;img src="https://wifi-revenge.github.io/p/kali-nethunter-il-laboratorio-di-pentesting-in-tasca/pumpkin.png"
+width="1440"
+height="2560"
+srcset="https://wifi-revenge.github.io/p/kali-nethunter-il-laboratorio-di-pentesting-in-tasca/pumpkin_hu_3e40d3594e5ca34d.png 480w, https://wifi-revenge.github.io/p/kali-nethunter-il-laboratorio-di-pentesting-in-tasca/pumpkin_hu_c983d9ac029a94dc.png 1024w"
+loading="lazy"
+alt="wifite"
+class="gallery-image"
+data-flex-grow="56"
+data-flex-basis="135px"
+&gt;&lt;/p&gt;
+&lt;p&gt;Prima di avviare il falso Access Point, possiamo scegliere il captive portal che verrà mostrato agli utenti che si connettono alla rete.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://wifi-revenge.github.io/p/kali-nethunter-il-laboratorio-di-pentesting-in-tasca/pumpkin2.png"
+width="1440"
+height="2560"
+srcset="https://wifi-revenge.github.io/p/kali-nethunter-il-laboratorio-di-pentesting-in-tasca/pumpkin2_hu_283c9241634e8377.png 480w, https://wifi-revenge.github.io/p/kali-nethunter-il-laboratorio-di-pentesting-in-tasca/pumpkin2_hu_e202280ef29d6334.png 1024w"
+loading="lazy"
+alt="wifite"
+class="gallery-image"
+data-flex-grow="56"
+data-flex-basis="135px"
+&gt;&lt;/p&gt;
+&lt;p&gt;👉 Continua nella prossima parte!&lt;/p&gt;</description></item><item><title>OSWP – Offensive Security Wireless Professional</title><link>https://wifi-revenge.github.io/p/oswp-offensive-security-wireless-professional/</link><pubDate>Tue, 09 Sep 2025 00:00:00 +0000</pubDate><guid>https://wifi-revenge.github.io/p/oswp-offensive-security-wireless-professional/</guid><description>&lt;h2 id="--un-traguardo-importante"&gt;# 🎉 Un traguardo importante
+&lt;/h2&gt;&lt;p&gt;Sono entusiasta di condividere un traguardo a cui puntavo da tempo: ho ottenuto la certificazione &lt;strong&gt;OSWP – Offensive Security Wireless Professional&lt;/strong&gt;!&lt;/p&gt;
+&lt;p&gt;Le reti wireless sono sempre state la mia passione, e questa certificazione è da sempre la mia preferita. Dopo mesi di studio e pratica sul campo, raggiungere questo obiettivo rappresenta una grande soddisfazione personale e professionale.&lt;/p&gt;
+&lt;p&gt;Durante il percorso ho avuto l’opportunità di approfondire:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Attacchi contro WEP, WPS, WPA/WPA2 (sia Enterprise che Personal)&lt;/li&gt;
+&lt;li&gt;Un’introduzione a WPA3&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Un ringraziamento speciale a &lt;strong&gt;OffSec&lt;/strong&gt; per i materiali e il percorso formativo, che rendono possibile affrontare sfide reali nel campo della cybersecurity. Questa esperienza mi ha permesso di ampliare le mie conoscenze sulle tecniche avanzate di auditing e penetration testing Wi-Fi, rafforzando le mie competenze in &lt;strong&gt;sicurezza offensiva&lt;/strong&gt;.&lt;/p&gt;
+&lt;h2 id="oswp--offensive-security-wireless-professional"&gt;OSWP – Offensive Security Wireless Professional
+&lt;/h2&gt;&lt;p&gt;&lt;img src="https://api.accredible.com/v1/frontend/credential_website_embed_image/badge/159723493"
+loading="lazy"
+alt="OSWP Badge"
+&gt;
+&lt;img src="https://wifi-revenge.github.io/p/oswp-offensive-security-wireless-professional/oswp.png"
+width="6600"
+height="5100"
+srcset="https://wifi-revenge.github.io/p/oswp-offensive-security-wireless-professional/oswp_hu_8be2774100d5e064.png 480w, https://wifi-revenge.github.io/p/oswp-offensive-security-wireless-professional/oswp_hu_74e57a22b6f3b660.png 1024w"
+loading="lazy"
+alt="OSWP Certificate"
+class="gallery-image"
+data-flex-grow="129"
+data-flex-basis="310px"
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Descrizione:&lt;/strong&gt;&lt;br&gt;
+Gli &lt;strong&gt;OSWP&lt;/strong&gt; sono esperti nella sicurezza delle reti wireless 802.11 e sono in grado di identificare crittografie e vulnerabilità esistenti.&lt;br&gt;
+Le competenze principali includono:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Maggiore comprensione della sicurezza offensiva wireless e della necessità di soluzioni di sicurezza concrete&lt;/li&gt;
+&lt;li&gt;Utilizzo di strumenti avanzati per la ricognizione wireless&lt;/li&gt;
+&lt;li&gt;Implementazione di attacchi contro reti crittografate WPA Personal ed Enterprise&lt;/li&gt;
+&lt;li&gt;Implementazione di attacchi contro reti Wireless Protected Setup (WPS) e Captive Portal&lt;/li&gt;
+&lt;li&gt;Capacità di decifrare hash di autenticazione e aggirare restrizioni di rete&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Come si svolge l’esame:&lt;/strong&gt;&lt;br&gt;
+L’esame &lt;strong&gt;OSWP&lt;/strong&gt; è completamente pratico e consiste nel penetrare &lt;strong&gt;tre reti wireless diverse&lt;/strong&gt; entro un limite di tempo prestabilito.&lt;br&gt;
+Durante l’esame, il candidato deve:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Analizzare e identificare vulnerabilità sulle reti target&lt;/li&gt;
+&lt;li&gt;Recuperare chiavi di crittografia in uso&lt;/li&gt;
+&lt;li&gt;Documentare tutti gli attacchi e i risultati in un report completo da consegnare&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;L’esame dimostra che gli OSWP sanno operare efficacemente in scenari reali, gestendo tempo e risorse in modo ottimale.&lt;/p&gt;
+&lt;p&gt;🛡️ Le mie certificazioni&lt;/p&gt;
+&lt;h2 id="klcp--kali-linux-certified-professional"&gt;KLCP – Kali Linux Certified Professional
+&lt;/h2&gt;&lt;p&gt;&lt;img src="https://api.accredible.com/v1/frontend/credential_website_embed_image/badge/159553139"
+loading="lazy"
+alt="KLCP Badge"
+&gt;&lt;br&gt;
+&lt;img src="https://wifi-revenge.github.io/p/oswp-offensive-security-wireless-professional/klcp.png"
+width="6600"
+height="5100"
+srcset="https://wifi-revenge.github.io/p/oswp-offensive-security-wireless-professional/klcp_hu_3bd797618555aefa.png 480w, https://wifi-revenge.github.io/p/oswp-offensive-security-wireless-professional/klcp_hu_672a284eab236919.png 1024w"
+loading="lazy"
+alt="KLCP Certificate"
+class="gallery-image"
+data-flex-grow="129"
+data-flex-basis="310px"
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Descrizione:&lt;/strong&gt;&lt;br&gt;
+La certificazione &lt;strong&gt;KLCP&lt;/strong&gt; attesta competenze avanzate nell’uso di Kali Linux per attività di penetration testing e sicurezza offensiva.&lt;br&gt;
+I professionisti certificati sono in grado di:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Installare, configurare e gestire sistemi Kali Linux in ambienti complessi&lt;/li&gt;
+&lt;li&gt;Automatizzare compiti di sicurezza tramite scripting&lt;/li&gt;
+&lt;li&gt;Gestire utenti, processi e permessi di sistema in modo sicuro&lt;/li&gt;
+&lt;li&gt;Comprendere e applicare strumenti di sicurezza di rete e di sistema&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;L’esame verifica sia conoscenze teoriche che capacità pratiche, dimostrando la capacità di operare in scenari reali con precisione e autonomia.&lt;/p&gt;</description></item><item><title>Certified Red Team Operator (CRTO)</title><link>https://wifi-revenge.github.io/p/certified-red-team-operator-crto/</link><pubDate>Tue, 29 Apr 2025 00:00:00 +0000</pubDate><guid>https://wifi-revenge.github.io/p/certified-red-team-operator-crto/</guid><description>&lt;img src="https://wifi-revenge.github.io/p/certified-red-team-operator-crto/badge.jpg" alt="Featured image of post Certified Red Team Operator (CRTO)" /&gt;&lt;h2 id="ho-ottenuto-la-certificazione-crto"&gt;Ho ottenuto la certificazione CRTO!🎉
+&lt;/h2&gt;&lt;p&gt;Sono felice di annunciare che ho ufficialmente conseguito la certificazione CRTO (Certified Red Team Operator)!&lt;/p&gt;
+&lt;p&gt;La CRTO è una delle certificazioni più riconosciute nel mondo del Red Teaming e si concentra su tecniche avanzate di attacco, simulazione di minacce reali, bypass dei controlli di sicurezza, C2 frameworks, pivoting e post-exploitation in ambienti Active Directory.&lt;/p&gt;
+&lt;p&gt;-Durante la preparazione ho avuto modo di approfondire:&lt;/p&gt;
+&lt;p&gt;-Attacchi contro infrastrutture Windows e Active Directory&lt;/p&gt;
+&lt;p&gt;-Evasione di antivirus e EDR&lt;/p&gt;
+&lt;p&gt;-Tecniche di movimento laterale, privilege escalation e persistence&lt;/p&gt;
+&lt;p&gt;-Utilizzo di Cobalt Strike e altri strumenti di Red Team e molte altre tecniche avanzate di compromissione e post-exploitation.&lt;/p&gt;
+&lt;p&gt;&lt;a class="link" href="https://training.zeropointsecurity.co.uk/courses/red-team-ops" target="_blank" rel="noopener"
+&gt;https://training.zeropointsecurity.co.uk/courses/red-team-ops&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://wifi-revenge.github.io/p/certified-red-team-operator-crto/certificate.jpg"
+width="1421"
+height="1066"
+srcset="https://wifi-revenge.github.io/p/certified-red-team-operator-crto/certificate_hu_e5ee19dde9d7cd31.jpg 480w, https://wifi-revenge.github.io/p/certified-red-team-operator-crto/certificate_hu_c27edc82e52ff733.jpg 1024w"
+loading="lazy"
+alt="certificate CRTO"
+class="gallery-image"
+data-flex-grow="133"
+data-flex-basis="319px"
+&gt;&lt;/p&gt;</description></item><item><title>Kismet e Wardriving con DragonOS su Raspberry Pi</title><link>https://wifi-revenge.github.io/p/kismet-e-wardriving-con-dragonos-su-raspberry-pi/</link><pubDate>Sun, 27 Apr 2025 00:00:00 +0000</pubDate><guid>https://wifi-revenge.github.io/p/kismet-e-wardriving-con-dragonos-su-raspberry-pi/</guid><description>&lt;img src="https://wifi-revenge.github.io/p/kismet-e-wardriving-con-dragonos-su-raspberry-pi/kismet.jpg" alt="Featured image of post Kismet e Wardriving con DragonOS su Raspberry Pi" /&gt;&lt;h1 id="kismet"&gt;Kismet
+&lt;/h1&gt;&lt;h2 id="parte-1"&gt;Parte 1
+&lt;/h2&gt;&lt;p&gt;Kismet è uno strumento di acquisizione wireless estremamente potente e versatile, per l’analisi passiva delle reti.&lt;br&gt;
+Nella sua forma moderna, &lt;strong&gt;Kismet non si limita al solo Wi-Fi&lt;/strong&gt;, ma supporta anche altre tecnologie wireless come &lt;strong&gt;Bluetooth&lt;/strong&gt;, &lt;strong&gt;nRF&lt;/strong&gt;, &lt;strong&gt;433 MHz&lt;/strong&gt;, &lt;strong&gt;ADS-B&lt;/strong&gt;, e perfino i segnali provenienti dai contatori AMR (Automatic Meter Reading), sfruttando l’integrazione con dispositivi &lt;strong&gt;SDR (Software Defined Radio)&lt;/strong&gt;.&lt;/p&gt;
+&lt;p&gt;In questo articolo ci concentreremo &lt;strong&gt;esclusivamente sulle funzionalità Wi-Fi&lt;/strong&gt;, che restano il cuore pulsante del tool.&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id="-cosa-fa-esattamente-kismet"&gt;🔍 Cosa fa esattamente Kismet?
+&lt;/h2&gt;&lt;p&gt;Kismet opera &lt;strong&gt;in modalità passiva&lt;/strong&gt;, il che significa che non invia pacchetti, ma si limita ad ascoltare tutto ciò che passa “nell’aria”.&lt;br&gt;
+Acquisisce i &lt;strong&gt;frame wireless grezzi&lt;/strong&gt;, li analizza e li decodifica in tempo reale per:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Identificare &lt;strong&gt;Access Point (AP)&lt;/strong&gt;, anche se nascosti&lt;/li&gt;
+&lt;li&gt;Rilevare &lt;strong&gt;client associati e non associati&lt;/strong&gt;&lt;/li&gt;
+&lt;li&gt;Analizzare il tipo di cifratura utilizzata (WEP, WPA, WPA2, WPA3)&lt;/li&gt;
+&lt;li&gt;Ricostruire &lt;strong&gt;topologie di rete&lt;/strong&gt;&lt;/li&gt;
+&lt;li&gt;Monitorare attività sospette, come spoofing, beacon flood e altri attacchi&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Kismet permette di &lt;strong&gt;visualizzare e salvare i pacchetti&lt;/strong&gt; per analisi successive, offrendo esportazione in vari formati, inclusi &lt;strong&gt;PCAP&lt;/strong&gt; per Wireshark.&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id="-geolocalizzazione-kismet-incontra-il-gps"&gt;📍 Geolocalizzazione: Kismet incontra il GPS
+&lt;/h2&gt;&lt;p&gt;Se abbinato a un dispositivo GPS , Kismet include anche dati di geolocalizzazione stimati per i dispositivi rilevati.&lt;br&gt;
+Questo è particolarmente utile in contesti di:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Wardriving&lt;/strong&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Rilevamento anomalie&lt;/strong&gt; in aree geografiche specifiche&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Mappatura della copertura Wi-Fi&lt;/strong&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;blockquote&gt;
+&lt;p&gt;📌 Nota: La geolocalizzazione è &lt;strong&gt;stimata&lt;/strong&gt; in base alla potenza del segnale e al momento della ricezione, ma fornisce comunque un quadro utile della disposizione spaziale delle reti.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;hr&gt;
+&lt;h2 id="-kismet-su-raspberry-pi-con-dragonos"&gt;🐉 Kismet su Raspberry Pi con DragonOS
+&lt;/h2&gt;&lt;p&gt;Sto attualmente utilizzando &lt;strong&gt;Kismet&lt;/strong&gt; su un &lt;strong&gt;Raspberry Pi&lt;/strong&gt; equipaggiato con &lt;strong&gt;DragonOS&lt;/strong&gt;, una distribuzione Linux ottimizzata per applicazioni &lt;strong&gt;SDR&lt;/strong&gt; e di &lt;strong&gt;sicurezza wireless&lt;/strong&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;DragonOS&lt;/strong&gt; è basata su Ubuntu ed è famosa per essere &lt;strong&gt;preconfigurata&lt;/strong&gt; con:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Software per Software Defined Radio (HackRF, RTL-SDR, LimeSDR, ecc.)&lt;/li&gt;
+&lt;li&gt;Strumenti di sicurezza Wi-Fi (Wireshark, Aircrack-ng, Kismet)&lt;/li&gt;
+&lt;li&gt;Tool di analisi RF, Bluetooth, ADS-B, e molto altro&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Questa combinazione — &lt;strong&gt;Kismet + Raspberry Pi + DragonOS&lt;/strong&gt; — permette di realizzare un &lt;strong&gt;kit portatile di rilevamento wireless&lt;/strong&gt;, ideale per:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Attività di &lt;strong&gt;wardriving&lt;/strong&gt;&lt;/li&gt;
+&lt;li&gt;Survey di reti Wi-Fi&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Monitoraggio ambientale&lt;/strong&gt; di segnali wireless e altro&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h2 id="-come-avviare-kismet-su-dragonos"&gt;🚀 Come avviare Kismet su DragonOS
+&lt;/h2&gt;&lt;p&gt;Una volta avviato DragonOS sul Raspberry Pi:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;
+&lt;p&gt;Collega una scheda Wi-Fi compatibile con la modalità monitor.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Apri un terminale.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Prima di avviare Kismet, è necessario mettere la scheda Wi-Fi in &lt;strong&gt;modalità monitor&lt;/strong&gt;. Puoi farlo usando &lt;code&gt;airmon-ng&lt;/code&gt;:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;sudo airmon-ng start wlan1
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;sudo kismet -c wlan1mon
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;mi sono collegato in remoto tramite &lt;strong&gt;SSH&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://wifi-revenge.github.io/p/kismet-e-wardriving-con-dragonos-su-raspberry-pi/ssh.png"
+width="3840"
+height="2160"
+srcset="https://wifi-revenge.github.io/p/kismet-e-wardriving-con-dragonos-su-raspberry-pi/ssh_hu_c59a8d7c4f86e70b.png 480w, https://wifi-revenge.github.io/p/kismet-e-wardriving-con-dragonos-su-raspberry-pi/ssh_hu_93cc915e4d06f051.png 1024w"
+loading="lazy"
+alt="Endeavouros"
+class="gallery-image"
+data-flex-grow="177"
+data-flex-basis="426px"
+&gt;&lt;/p&gt;
+&lt;p&gt;o, in alternativa, utilizzando &lt;strong&gt;VNC&lt;/strong&gt; per accedere alla macchina&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://wifi-revenge.github.io/p/kismet-e-wardriving-con-dragonos-su-raspberry-pi/vnc.jpg"
+width="1971"
+height="1312"
+srcset="https://wifi-revenge.github.io/p/kismet-e-wardriving-con-dragonos-su-raspberry-pi/vnc_hu_720a4430fa9b540a.jpg 480w, https://wifi-revenge.github.io/p/kismet-e-wardriving-con-dragonos-su-raspberry-pi/vnc_hu_20118213eb123ea3.jpg 1024w"
+loading="lazy"
+alt="dragonos"
+class="gallery-image"
+data-flex-grow="150"
+data-flex-basis="360px"
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://wifi-revenge.github.io/p/kismet-e-wardriving-con-dragonos-su-raspberry-pi/bash.png"
+width="3840"
+height="2160"
+srcset="https://wifi-revenge.github.io/p/kismet-e-wardriving-con-dragonos-su-raspberry-pi/bash_hu_b8ac5ab51db40a83.png 480w, https://wifi-revenge.github.io/p/kismet-e-wardriving-con-dragonos-su-raspberry-pi/bash_hu_f18f7022f1cefa93.png 1024w"
+loading="lazy"
+alt="bash"
+class="gallery-image"
+data-flex-grow="177"
+data-flex-basis="426px"
+&gt;&lt;/p&gt;
+&lt;p&gt;Ora puoi aprire il browser e accedere all&amp;rsquo;interfaccia web:&lt;/p&gt;
+&lt;p&gt;Se sei direttamente sul Raspberry Pi: vai su http://localhost:2501&lt;/p&gt;
+&lt;p&gt;Se sei collegato da un altro computer (tramite SSH o VNC): vai su http://IP_DEL_RASPBERRY:2501&lt;/p&gt;
+&lt;p&gt;🔐 Primo accesso: impostazione della password
+Al primo accesso al server web di Kismet, ti verrà richiesto di impostare una password per proteggere l&amp;rsquo;interfaccia.
+Questa password verrà salvata in un file di configurazione (.kismet_httpd.conf) e sarà necessaria per accedere anche in futuro.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://wifi-revenge.github.io/p/kismet-e-wardriving-con-dragonos-su-raspberry-pi/gui.png"
+width="3840"
+height="2160"
+srcset="https://wifi-revenge.github.io/p/kismet-e-wardriving-con-dragonos-su-raspberry-pi/gui_hu_fbd5ecfe7160818d.png 480w, https://wifi-revenge.github.io/p/kismet-e-wardriving-con-dragonos-su-raspberry-pi/gui_hu_bc7d6023801999e4.png 1024w"
+loading="lazy"
+alt="bash"
+class="gallery-image"
+data-flex-grow="177"
+data-flex-basis="426px"
+&gt;&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;➡️ &lt;strong&gt;Continua nella prossima parte!&lt;/strong&gt;&lt;/p&gt;</description></item><item><title>Server con Raspberry Pi e Jellyfin</title><link>https://wifi-revenge.github.io/p/server-con-raspberry-pi-e-jellyfin/</link><pubDate>Mon, 24 Mar 2025 00:00:00 +0000</pubDate><guid>https://wifi-revenge.github.io/p/server-con-raspberry-pi-e-jellyfin/</guid><description>&lt;img src="https://wifi-revenge.github.io/p/server-con-raspberry-pi-e-jellyfin/1.jpg" alt="Featured image of post Server con Raspberry Pi e Jellyfin" /&gt;&lt;h2 id="come-ho-creato-un-server-multimediale-con-raspberry-pi-4-e-jellyfin"&gt;Come ho creato un server multimediale con Raspberry Pi 4 e Jellyfin
+&lt;/h2&gt;&lt;h1 id="introduzione"&gt;Introduzione
+&lt;/h1&gt;&lt;p&gt;Volevo un server multimediale leggero, efficiente e open-source per gestire la mia libreria di film e serie TV.
+Ho scelto Jellyfin perché offre ottime funzionalità senza richiedere licenze a pagamento.
+In questo articolo, spiegherò come ho configurato il mio server usando un Raspberry Pi 4.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://wifi-revenge.github.io/p/server-con-raspberry-pi-e-jellyfin/demone.jpg"
+width="1800"
+height="2512"
+srcset="https://wifi-revenge.github.io/p/server-con-raspberry-pi-e-jellyfin/demone_hu_190ba42e404afb88.jpg 480w, https://wifi-revenge.github.io/p/server-con-raspberry-pi-e-jellyfin/demone_hu_ed77059220b182fe.jpg 1024w"
+loading="lazy"
+alt="pi4"
+class="gallery-image"
+data-flex-grow="71"
+data-flex-basis="171px"
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://wifi-revenge.github.io/p/server-con-raspberry-pi-e-jellyfin/alfa.jpg"
+width="1800"
+height="2520"
+srcset="https://wifi-revenge.github.io/p/server-con-raspberry-pi-e-jellyfin/alfa_hu_69551dced54d16e0.jpg 480w, https://wifi-revenge.github.io/p/server-con-raspberry-pi-e-jellyfin/alfa_hu_be7df1ccfe592148.jpg 1024w"
+loading="lazy"
+alt="pi4"
+class="gallery-image"
+data-flex-grow="71"
+data-flex-basis="171px"
+&gt;&lt;/p&gt;
+&lt;h1 id="hardware-utilizzato"&gt;Hardware utilizzato
+&lt;/h1&gt;&lt;p&gt;• Raspberry Pi 4B (4GB di RAM)&lt;/p&gt;
+&lt;p&gt;• MicroSD (per il sistema operativo)&lt;/p&gt;
+&lt;p&gt;• HDD esterno da 2TB (per i file multimediali) (facoltativo)&lt;/p&gt;
+&lt;p&gt;• Mini Tower NAS kit ZP-0130 (facoltativo)&lt;/p&gt;
+&lt;h1 id="installazione-del-sistema-operativo"&gt;Installazione del sistema operativo
+&lt;/h1&gt;&lt;p&gt;Per mantenere il sistema il più leggero e performante possibile, ho scelto di installare Raspberry Pi OS Lite. Questa versione senza interfaccia grafica consente di gestire il server in modo efficiente tramite SSH, senza caricare risorse inutili.
+Tuttavia, se preferisci un&amp;rsquo;interfaccia grafica, puoi optare per la versione Raspberry Pi OS con Desktop, che offre un ambiente grafico completo, perfetto se desideri un&amp;rsquo;esperienza più interattiva e visiva.&lt;/p&gt;
+&lt;p&gt;Ho scaricato l&amp;rsquo;ultima versione di Raspberry Pi OS Lite dal sito ufficiale.&lt;/p&gt;
+&lt;p&gt;Ho usato Raspberry Pi Imager per scrivere l&amp;rsquo;immagine sulla microSD.&lt;/p&gt;
+&lt;p&gt;Dopo aver configurato la rete direttamente dal Raspberry Pi collegato a uno schermo e a una tastiera, ed aver aggiornato il sistema con:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;sudo apt update &lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt; sudo apt upgrade -y
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="installazione-di-docker"&gt;Installazione di Docker
+&lt;/h2&gt;&lt;p&gt;Per migliorare la gestione delle applicazioni, ho deciso di installare Docker sul Raspberry Pi.
+Ora puoi procedere con l&amp;rsquo;installazione di Docker e Docker Compose.
+Aggiunta del repository Docker:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;printf&lt;/span&gt; &lt;span class="s1"&gt;&amp;#39;%s\n&amp;#39;&lt;/span&gt; &lt;span class="s2"&gt;&amp;#34;deb https://download.docker.com/linux/debian bullseye stable&amp;#34;&lt;/span&gt; &lt;span class="p"&gt;|&lt;/span&gt; sudo tee /etc/apt/sources.list.d/docker-ce.list
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;Importazione della chiave GPG ufficiale:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;curl -fsSL https://download.docker.com/linux/debian/gpg &lt;span class="p"&gt;|&lt;/span&gt; sudo gpg --dearmor -o /etc/apt/trusted.gpg.d/docker-ce-archive-keyring.gpg
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;Installazione di Docker:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;sudo apt-get update
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;sudo apt install -y docker-ce docker-ce-cli containerd.io
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="installazione-e-configurazione-di-portainer"&gt;Installazione e configurazione di Portainer
+&lt;/h2&gt;&lt;p&gt;&lt;img src="https://wifi-revenge.github.io/p/server-con-raspberry-pi-e-jellyfin/cont.jpg"
+width="3811"
+height="1870"
+srcset="https://wifi-revenge.github.io/p/server-con-raspberry-pi-e-jellyfin/cont_hu_63ac9cb390c949f3.jpg 480w, https://wifi-revenge.github.io/p/server-con-raspberry-pi-e-jellyfin/cont_hu_f69902cf217bab95.jpg 1024w"
+loading="lazy"
+alt="portainer"
+class="gallery-image"
+data-flex-grow="203"
+data-flex-basis="489px"
+&gt;&lt;/p&gt;
+&lt;p&gt;Per semplificare la gestione dei container, ho installato Portainer, un&amp;rsquo;interfaccia grafica per Docker.&lt;/p&gt;
+&lt;p&gt;Creazione del volume per i dati di Portainer:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;sudo docker volume create portainer_data
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;Avvio del container Portainer:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;sudo docker run -d -p 8000:8000 -p 9443:9443 --name portainer --restart&lt;span class="o"&gt;=&lt;/span&gt;always &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; -v /var/run/docker.sock:/var/run/docker.sock &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; -v portainer_data:/data portainer/portainer-ce:2.21.4
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;&lt;img src="https://wifi-revenge.github.io/p/server-con-raspberry-pi-e-jellyfin/dash.jpg"
+width="3831"
+height="1882"
+srcset="https://wifi-revenge.github.io/p/server-con-raspberry-pi-e-jellyfin/dash_hu_6d792027bfe35d75.jpg 480w, https://wifi-revenge.github.io/p/server-con-raspberry-pi-e-jellyfin/dash_hu_1bf66e819a3b706d.jpg 1024w"
+loading="lazy"
+alt="portainer"
+class="gallery-image"
+data-flex-grow="203"
+data-flex-basis="488px"
+&gt;&lt;/p&gt;
+&lt;h2 id="installazione-e-configurazione-di-jellyfin"&gt;Installazione e configurazione di Jellyfin
+&lt;/h2&gt;&lt;p&gt;Per configurare Jellyfin come server multimediale, ho seguito questi passaggi:&lt;/p&gt;
+&lt;p&gt;Creazione delle cartelle necessarie
+Prima di avviare il container, ho creato le seguenti cartelle per la configurazione, la cache e i media:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;mkdir -p ~/jellyfin_config
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;mkdir -p ~/jellyfin_cache
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;mkdir -p ~/media
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="scaricamento-e-avvio-del-container-jellyfin"&gt;Scaricamento e Avvio del Container Jellyfin
+&lt;/h2&gt;&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;span class="lnt"&gt;4
+&lt;/span&gt;&lt;span class="lnt"&gt;5
+&lt;/span&gt;&lt;span class="lnt"&gt;6
+&lt;/span&gt;&lt;span class="lnt"&gt;7
+&lt;/span&gt;&lt;span class="lnt"&gt;8
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;docker run -d &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; --name jellyfin &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; -p 8096:8096 &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; -v ~/docker_apps/jellyfin/config:/config &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; -v ~/docker_apps/jellyfin/cache:/cache &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; -v ~/docker_apps/media:/media &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; --restart always &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; jellyfin/jellyfin
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="esempio-dei-miei-container-docker"&gt;Esempio dei miei container Docker
+&lt;/h2&gt;&lt;p&gt;&lt;img src="https://wifi-revenge.github.io/p/server-con-raspberry-pi-e-jellyfin/ps.jpg"
+width="2695"
+height="1378"
+srcset="https://wifi-revenge.github.io/p/server-con-raspberry-pi-e-jellyfin/ps_hu_2c85340e2f0113dc.jpg 480w, https://wifi-revenge.github.io/p/server-con-raspberry-pi-e-jellyfin/ps_hu_d1a80c4f860c77ac.jpg 1024w"
+loading="lazy"
+alt="bash"
+class="gallery-image"
+data-flex-grow="195"
+data-flex-basis="469px"
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://wifi-revenge.github.io/p/server-con-raspberry-pi-e-jellyfin/sens.jpg"
+width="2695"
+height="1378"
+srcset="https://wifi-revenge.github.io/p/server-con-raspberry-pi-e-jellyfin/sens_hu_6e9c85380c89b68c.jpg 480w, https://wifi-revenge.github.io/p/server-con-raspberry-pi-e-jellyfin/sens_hu_ecd63792358893a8.jpg 1024w"
+loading="lazy"
+alt="bash"
+class="gallery-image"
+data-flex-grow="195"
+data-flex-basis="469px"
+&gt;&lt;/p&gt;
+&lt;h2 id="configurazione-di-jellyfin"&gt;Configurazione di Jellyfin
+&lt;/h2&gt;&lt;p&gt;Una volta che il container di Jellyfin è stato avviato con successo, non ci resta che completare la configurazione iniziale.&lt;/p&gt;
+&lt;p&gt;Accedi all&amp;rsquo;interfaccia web di Jellyfin:
+Apri il tuo browser e vai all&amp;rsquo;indirizzo http://&lt;indirizzo-ip-del-raspberry-pi&gt;:8096&lt;/p&gt;
+&lt;p&gt;Configurazione guidata:
+Quando accedi per la prima volta, Jellyfin ti guiderà attraverso il processo di configurazione. Ti verrà chiesto di configurare le cartelle per i tuoi media, di creare un account amministratore e di scegliere le preferenze di sistema.&lt;/p&gt;
+&lt;p&gt;Aggiungi i tuoi contenuti:
+Durante la configurazione, puoi aggiungere le cartelle contenenti i tuoi film, serie TV, musica e altri contenuti multimediali, che sono stati precedentemente montati nei volumi del container (~/docker_apps/media).&lt;/p&gt;
+&lt;p&gt;Completa la configurazione:
+Una volta configurato, potrai iniziare a utilizzare Jellyfin per gestire e riprodurre i tuoi contenuti multimediali.&lt;/p&gt;
+&lt;p&gt;Con questa configurazione, Jellyfin sarà pronto per essere utilizzato e potrai accedere al server multimediale da qualsiasi dispositivo sulla tua rete.&lt;/p&gt;
+&lt;h2 id="conclusione-e-supporto"&gt;Conclusione e supporto
+&lt;/h2&gt;&lt;p&gt;Jellyfin è ora configurato e pronto per essere utilizzato come server multimediale sul tuo Raspberry Pi. Se hai problemi con l&amp;rsquo;installazione o hai bisogno di supporto, puoi contattarmi via email a &lt;a class="link" href="mailto:erpressa.cg@gmail.com" &gt;erpressa.cg@gmail.com&lt;/a&gt; oppure su tg &lt;a class="link" href="https://t.me/WIFIREVENGE" target="_blank" rel="noopener"
+&gt;@WIFIREVENGE&lt;/a&gt; Sarò felice di aiutarti! 😊&lt;/p&gt;</description></item><item><title>Certificazione CNPen</title><link>https://wifi-revenge.github.io/p/certificazione-cnpen/</link><pubDate>Mon, 17 Mar 2025 00:00:00 +0000</pubDate><guid>https://wifi-revenge.github.io/p/certificazione-cnpen/</guid><description>&lt;h2 id="sono-felice-di-annunciare-che-ho-recentemente-ottenuto-la-certificazione-certified-network-pentester-cnpen-"&gt;Sono felice di annunciare che ho recentemente ottenuto la certificazione Certified Network Pentester (CNPen) 🎉
+&lt;/h2&gt;&lt;p&gt;Questa certificazione pratica comprende competenze avanzate nell&amp;rsquo;identificazione e nello sfruttamento delle vulnerabilità, attacchi a Windows Active Directory, tecniche di movimento laterale, attacchi alle password, dumping delle credenziali di sistema, escalation dei privilegi tramite configurazioni di sicurezza errate, sfruttamento di protocollo non sicuri e vulnerabilità nei sistemi Unix, e molto altro.&lt;/p&gt;
+&lt;p&gt;Inoltre, ho acquisito una profonda comprensione delle tecniche di OSINT, mappatura delle reti e identificazione dei target, e ho affinato l&amp;rsquo;uso di strumenti di hacking comuni per testare e proteggere le reti aziendali. Questa certificazione mi ha fornito le competenze necessarie per eseguire test di penetrazione avanzati e affrontare le sfide più complesse nella sicurezza delle reti aziendali.&lt;/p&gt;
+&lt;p&gt;&lt;a class="link" href="https://secops.group/certificate-validation/" target="_blank" rel="noopener"
+&gt;Certificate Validation&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://wifi-revenge.github.io/p/certificazione-cnpen/CNPen.jpg"
+width="1755"
+height="1240"
+srcset="https://wifi-revenge.github.io/p/certificazione-cnpen/CNPen_hu_8841a23e5f522156.jpg 480w, https://wifi-revenge.github.io/p/certificazione-cnpen/CNPen_hu_e5002637189d4cef.jpg 1024w"
+loading="lazy"
+alt="Image 1"
+class="gallery-image"
+data-flex-grow="141"
+data-flex-basis="339px"
+&gt;&lt;/p&gt;</description></item><item><title>Coffee</title><link>https://wifi-revenge.github.io/coffee/</link><pubDate>Sun, 16 Mar 2025 00:00:00 +0000</pubDate><guid>https://wifi-revenge.github.io/coffee/</guid><description>&lt;h2 id="-buy-me-a-coffee"&gt;☕ Buy Me a Coffee
+&lt;/h2&gt;&lt;p&gt;Se ti piace il mio blog, puoi offrirmi un caffè!&lt;/p&gt;
+&lt;a class="bmc-button" target="_blank" href="https://paypal.me/CristianoGiannini?country.x=IT&amp;locale.x=it_IT"&gt;
+&lt;img src="https://cdn.buymeacoffee.com/buttons/bmc-new-btn-logo.svg" alt="Buy me a coffee"&gt;
+&lt;span&gt;Buy me a coffee&lt;/span&gt;
+&lt;/a&gt;</description></item><item><title>RedWave Team</title><link>https://wifi-revenge.github.io/redwave-team/</link><pubDate>Sun, 16 Mar 2025 00:00:00 +0000</pubDate><guid>https://wifi-revenge.github.io/redwave-team/</guid><description>&lt;h1 id="abbiamo-recentemente-pubblicato-una-rubrica-approfondita-sul-wi-fi-su-redhotcyber"&gt;Abbiamo recentemente pubblicato una &lt;strong&gt;rubrica approfondita sul Wi-Fi&lt;/strong&gt; su RedHotCyber.
+&lt;/h1&gt;&lt;p&gt;Per scoprire tutti i dettagli e leggere l&amp;rsquo;articolo completo, visita il seguente link:&lt;/p&gt;
+&lt;p&gt;&lt;a class="link" href="https://www.redhotcyber.com/rubriche/alla-scoperta-del-wi-fi-attacco-e-difesa-delle-moderne-reti-wireless/" target="_blank" rel="noopener"
+&gt;I nostri articoli&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a class="link" href="https://www.redhotcyber.com/post/il-pericolo-delle-password-di-default-usiamo-wireshark-ed-hashcat-per-testare-la-sicurezza-del-modem/" target="_blank" rel="noopener"
+&gt;Wi-Fi&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a class="link" href="https://www.redhotcyber.com/post/il-wifi-dalle-origini-di-marconi-alla-rete-senza-fili-che-conosciamo-oggi/" target="_blank" rel="noopener"
+&gt;Il Wi-Fi: dalle origini di Marconi alla rete senza fili che conosciamo oggi&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://wifi-revenge.github.io/redwave-team/1.jpg"
+width="505"
+height="476"
+srcset="https://wifi-revenge.github.io/redwave-team/1_hu_2ef7a1db394d62be.jpg 480w, https://wifi-revenge.github.io/redwave-team/1_hu_7cc5161d57e18696.jpg 1024w"
+loading="lazy"
+alt="RW"
+class="gallery-image"
+data-flex-grow="106"
+data-flex-basis="254px"
+&gt;&lt;/p&gt;
+&lt;p&gt;RedWave Team è un gruppo di esperti in cybersecurity e reti WiFi della community di Red Hot Cyber, con competenze sia offensive che defensive. Offre una visione completa e multidisciplinare del panorama della sicurezza informatica. Coordinato da Roland Kapidani, Il gruppo è composto da Cristiano Giannini, Francesco Demarcus, Manuel Roccon, Marco Mazzola, Matteo Brandi, Vincenzo Miccoli, Pietro Melillo.&lt;/p&gt;</description></item><item><title>Installare Manjaro su Termux senza root</title><link>https://wifi-revenge.github.io/p/installare-manjaro-su-termux-senza-root/</link><pubDate>Thu, 06 Feb 2025 00:00:00 +0000</pubDate><guid>https://wifi-revenge.github.io/p/installare-manjaro-su-termux-senza-root/</guid><description>&lt;img src="https://wifi-revenge.github.io/p/installare-manjaro-su-termux-senza-root/1.png" alt="Featured image of post Installare Manjaro su Termux senza root" /&gt;&lt;h2 id="introduzione"&gt;Introduzione
+&lt;/h2&gt;&lt;p&gt;Manjaro è una distribuzione basata su Arch Linux, in questa guida vedremo come installarlo all&amp;rsquo;interno di Termux utilizzando &lt;code&gt;proot-distro&lt;/code&gt;, senza bisogno dei permessi di root.&lt;/p&gt;
+&lt;h2 id="requisiti"&gt;Requisiti
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Termux&lt;/strong&gt; installato (meglio dalla versione F-Droid per aggiornamenti regolari)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Spazio libero&lt;/strong&gt; sufficiente per l&amp;rsquo;installazione&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Connessione a Internet&lt;/strong&gt; stabile&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="aggiornare-termux"&gt;Aggiornare Termux
+&lt;/h2&gt;&lt;p&gt;Prima di tutto, apri Termux e aggiorna i pacchetti eseguendo:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;pkg update &lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt; pkg upgrade
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="installa-proot-distro-con-pkg"&gt;installa proot-distro con pkg
+&lt;/h2&gt;&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;pkg install proot-distro
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="oppure-con-git"&gt;oppure con git
+&lt;/h2&gt;&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;span class="lnt"&gt;4
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;pkg install git
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;git clone https://github.com/termux/proot-distro
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;cd&lt;/span&gt; proot-distro
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;./install.sh
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="visualizza-elenco-distro"&gt;visualizza elenco distro
+&lt;/h2&gt;&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;proot-distro list
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;&lt;img src="https://wifi-revenge.github.io/p/installare-manjaro-su-termux-senza-root/2.jpg"
+width="1080"
+height="2400"
+srcset="https://wifi-revenge.github.io/p/installare-manjaro-su-termux-senza-root/2_hu_2abeffe765daf8b3.jpg 480w, https://wifi-revenge.github.io/p/installare-manjaro-su-termux-senza-root/2_hu_3b1c80ece7272b24.jpg 1024w"
+loading="lazy"
+alt="Image 2"
+class="gallery-image"
+data-flex-grow="45"
+data-flex-basis="108px"
+&gt;&lt;/p&gt;
+&lt;h2 id="installa-manjaro"&gt;installa manjaro
+&lt;/h2&gt;&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;proot-distro install manjaro
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;&lt;img src="https://wifi-revenge.github.io/p/installare-manjaro-su-termux-senza-root/3.jpg"
+width="1080"
+height="2400"
+srcset="https://wifi-revenge.github.io/p/installare-manjaro-su-termux-senza-root/3_hu_1b768ab8b357c1db.jpg 480w, https://wifi-revenge.github.io/p/installare-manjaro-su-termux-senza-root/3_hu_42471daa47f82bba.jpg 1024w"
+loading="lazy"
+alt="Image 3"
+class="gallery-image"
+data-flex-grow="45"
+data-flex-basis="108px"
+&gt;&lt;/p&gt;
+&lt;h2 id="login"&gt;login
+&lt;/h2&gt;&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;proot-distro login manjaro
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="oppure"&gt;oppure
+&lt;/h2&gt;&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;pd login manjaro
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;&lt;img src="https://wifi-revenge.github.io/p/installare-manjaro-su-termux-senza-root/4.jpg"
+width="1080"
+height="2400"
+srcset="https://wifi-revenge.github.io/p/installare-manjaro-su-termux-senza-root/4_hu_66c09c8c740b7ee1.jpg 480w, https://wifi-revenge.github.io/p/installare-manjaro-su-termux-senza-root/4_hu_b498f206d7a6cb2b.jpg 1024w"
+loading="lazy"
+alt="Image 4"
+class="gallery-image"
+data-flex-grow="45"
+data-flex-basis="108px"
+&gt;&lt;/p&gt;
+&lt;h2 id="per-rimuovere-manjaro"&gt;Per rimuovere manjaro
+&lt;/h2&gt;&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;proot-distro remove manjaro
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="guarda-il-video"&gt;Guarda il video
+&lt;/h2&gt;&lt;p&gt;&lt;a class="link" href="https://youtu.be/ONSiOiFmYEc?si=DtZX241fhVq5HX1M" target="_blank" rel="noopener"
+&gt;Guarda il video su YouTube&lt;/a&gt;&lt;/p&gt;
+&lt;h1 id="io-uso-archlinux"&gt;Io uso archlinux
+&lt;/h1&gt;&lt;p&gt;&lt;img src="https://wifi-revenge.github.io/p/installare-manjaro-su-termux-senza-root/5.jpg"
+width="1080"
+height="2400"
+srcset="https://wifi-revenge.github.io/p/installare-manjaro-su-termux-senza-root/5_hu_f37abfb6627dcb03.jpg 480w, https://wifi-revenge.github.io/p/installare-manjaro-su-termux-senza-root/5_hu_7e84199409ad7200.jpg 1024w"
+loading="lazy"
+alt="Image 5"
+class="gallery-image"
+data-flex-grow="45"
+data-flex-basis="108px"
+&gt;&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-markdown" data-lang="markdown"&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;Grazie per aver letto.&lt;/p&gt;</description></item><item><title>Clonare un RFID con Flipper Zero</title><link>https://wifi-revenge.github.io/p/clonare-un-rfid-con-flipper-zero/</link><pubDate>Tue, 21 Jan 2025 00:00:00 +0000</pubDate><guid>https://wifi-revenge.github.io/p/clonare-un-rfid-con-flipper-zero/</guid><description>&lt;img src="https://wifi-revenge.github.io/p/clonare-un-rfid-con-flipper-zero/2.jpg" alt="Featured image of post Clonare un RFID con Flipper Zero" /&gt;&lt;p&gt;In questo articolo, esploreremo come clonare un tag RFID utilizzando il Flipper Zero e come emularlo successivamente.&lt;/p&gt;
+&lt;p&gt;Facciamo un esempio pratico: immaginiamo un vigilante in servizio che deve completare vari giri di ronda, smarcando i tag RFID che si trovano in diversi punti.
+Come mostrato nell&amp;rsquo;immagine sottostante, con il Flipper Zero e un po&amp;rsquo; di astuzia, qualcuno potrebbe teoricamente &amp;ldquo;imbrogliare&amp;rdquo; e non effettuare il giro di ispezione reale.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://wifi-revenge.github.io/p/clonare-un-rfid-con-flipper-zero/2.jpg"
+width="370"
+height="213"
+srcset="https://wifi-revenge.github.io/p/clonare-un-rfid-con-flipper-zero/2_hu_c6707748eb5d2e7b.jpg 480w, https://wifi-revenge.github.io/p/clonare-un-rfid-con-flipper-zero/2_hu_f454ddfea3814100.jpg 1024w"
+loading="lazy"
+alt="Image 2"
+class="gallery-image"
+data-flex-grow="173"
+data-flex-basis="416px"
+&gt;&lt;/p&gt;
+&lt;h2 id="foto-datix"&gt;Foto Datix
+&lt;/h2&gt;&lt;p&gt;&lt;img src="https://wifi-revenge.github.io/p/clonare-un-rfid-con-flipper-zero/3.jpg"
+width="2000"
+height="4000"
+srcset="https://wifi-revenge.github.io/p/clonare-un-rfid-con-flipper-zero/3_hu_1c3004dd25620ff6.jpg 480w, https://wifi-revenge.github.io/p/clonare-un-rfid-con-flipper-zero/3_hu_20f6af219e4a1ac4.jpg 1024w"
+loading="lazy"
+alt="Image 3"
+class="gallery-image"
+data-flex-grow="50"
+data-flex-basis="120px"
+&gt;&lt;/p&gt;
+&lt;h2 id="guarda-il-video-di-esempio"&gt;Guarda il video di esempio
+&lt;/h2&gt;&lt;p&gt;&lt;a class="link" href="https://www.dropbox.com/scl/fi/fsbv5di2e95ypzttv3nuu/Rfid.mp4?rlkey=ol4msudke6g4dgaf6qiewvpaq&amp;amp;e=1&amp;amp;st=h60vbejw&amp;amp;dl=0" target="_blank" rel="noopener"
+&gt;Guarda il video&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&amp;ldquo;Alcuni istituti adottano l&amp;rsquo;applicazione SICEP sui dispositivi mobili, la quale non consente di aggirare il sistema poiché registra la posizione GPS.&amp;rdquo;&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-markdown" data-lang="markdown"&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;Questo articolo è a scopo divulgativo e dimostrativo, per evidenziare i rischi associati alla sicurezza dei sistemi RFID.
+L&amp;rsquo;esempio pratico che abbiamo esplorato con il Flipper Zero non intende incoraggiare attività illecite, ma piuttosto sensibilizzare sull&amp;rsquo;importanza di proteggere e monitorare adeguatamente questi sistemi, evidenziando la necessità di soluzioni più sicure per prevenire possibili abusi.&lt;/p&gt;
+&lt;p&gt;Grazie per aver letto.&lt;/p&gt;</description></item><item><title>Archives</title><link>https://wifi-revenge.github.io/archives/</link><pubDate>Sun, 06 Mar 2022 00:00:00 +0000</pubDate><guid>https://wifi-revenge.github.io/archives/</guid><description/></item><item><title>Film</title><link>https://wifi-revenge.github.io/film/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://wifi-revenge.github.io/film/</guid><description>&lt;p&gt;Qui raccolgo i film che ho visto, sincronizzati con il mio account Trakt.&lt;/p&gt;
+&lt;!-- TRAKT_FILMS_START --&gt;
+&lt;p&gt;&lt;em&gt;Totale film visti: 85&lt;/em&gt;&lt;/p&gt;
+&lt;div class="film-grid"&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/ouxbMjaK6SintHMSUIzy2dWSIwp.jpg" alt="Locandina di 1917" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;1917&lt;/strong&gt;
+&lt;span&gt;2019&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/uxdQpoF8KQZ4VYcKwKFfeDJYeeJ.jpg" alt="Locandina di Ad Astra" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;Ad Astra&lt;/strong&gt;
+&lt;span&gt;2019&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/98FJV1G1YEYTJ3nkJkBMPgPsMHc.jpg" alt="Locandina di Alita: Battle Angel" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;Alita: Battle Angel&lt;/strong&gt;
+&lt;span&gt;2019&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/AdYOjcPT5PHyDsyxBgjCLtIepQR.jpg" alt="Locandina di American Sniper" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;American Sniper&lt;/strong&gt;
+&lt;span&gt;2014&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/qvdg7McYoHmCyw1B35px9fWU1ZF.jpg" alt="Locandina di Apex" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;Apex&lt;/strong&gt;
+&lt;span&gt;2026&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/ssAmTJia73UR2tHeTJDXgCH6FG1.jpg" alt="Locandina di Arrival" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;Arrival&lt;/strong&gt;
+&lt;span&gt;2016&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/kq7aVTQIBE88zpThL4pIDubxTmX.jpg" alt="Locandina di Assassins" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;Assassins&lt;/strong&gt;
+&lt;span&gt;1995&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/hwzbgy9egSawsS87Je1x2ZhdAAi.jpg" alt="Locandina di Astronaut: The Last Push" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;Astronaut: The Last Push&lt;/strong&gt;
+&lt;span&gt;2012&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/tcaVcwCZgXLzNblC0LResj6N8pe.jpg" alt="Locandina di Automata" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;Automata&lt;/strong&gt;
+&lt;span&gt;2014&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/3KMjL8FVAz4ncYVb5sH59LX0F8i.jpg" alt="Locandina di Bicentennial Man" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;Bicentennial Man&lt;/strong&gt;
+&lt;span&gt;1999&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/tdqfYWXACBNRciPGPYKOquCrJoG.jpg" alt="Locandina di Bright" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;Bright&lt;/strong&gt;
+&lt;span&gt;2017&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/qwPivsWL5CWgbGlGGogQUDnapzj.jpg" alt="Locandina di Chappie" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;Chappie&lt;/strong&gt;
+&lt;span&gt;2015&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/1EOWtxTmX3QY3OFn0YGKJORXmPu.jpg" alt="Locandina di Cliffhanger" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;Cliffhanger&lt;/strong&gt;
+&lt;span&gt;1993&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/1iWqls77g6sJVKyWFJ6bH4jqFOw.jpg" alt="Locandina di Cobra" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;Cobra&lt;/strong&gt;
+&lt;span&gt;1986&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/yxg0mPRXG191bh0fph4fX1S9Lr4.jpg" alt="Locandina di Coma" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;Coma&lt;/strong&gt;
+&lt;span&gt;2020&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/cBFbmKD6te5EHz8DTWlP8GEL6EA.jpg" alt="Locandina di Commando" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;Commando&lt;/strong&gt;
+&lt;span&gt;1985&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/8zK2KjufTWqZPeWBXmRX1FT3OOI.jpg" alt="Locandina di Demolition Man" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;Demolition Man&lt;/strong&gt;
+&lt;span&gt;1993&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/eOwuhFVbjgV8HSRowXuY9op9UvW.jpg" alt="Locandina di Devotion" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;Devotion&lt;/strong&gt;
+&lt;span&gt;2022&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/72Yx1uisLLJy5k2P5OzBkRdEIjp.jpg" alt="Locandina di Disclosure Day" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;Disclosure Day&lt;/strong&gt;
+&lt;span&gt;2026&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/zolKD2yscZd86GviNa6pBPc6N9o.jpg" alt="Locandina di Dune" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;Dune&lt;/strong&gt;
+&lt;span&gt;2021&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/aRjuJuPXHtVs6YegfeeQWXGRs1E.jpg" alt="Locandina di Elysium" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;Elysium&lt;/strong&gt;
+&lt;span&gt;2013&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/hfuo1sN4pIv0zBPGjPiiddD9G7f.jpg" alt="Locandina di Event Horizon" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;Event Horizon&lt;/strong&gt;
+&lt;span&gt;1997&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/qRFWr87YE1ENrmW8iEoHfcNjaPz.jpg" alt="Locandina di Ex Machina" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;Ex Machina&lt;/strong&gt;
+&lt;span&gt;2015&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/dff9LLsvZWA6fKDlVkWeayK04od.jpg" alt="Locandina di First Blood" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;First Blood&lt;/strong&gt;
+&lt;span&gt;1982&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/73Lhoexx9xTjTBVsb5UUqqOzmH3.jpg" alt="Locandina di Frankenstein" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;Frankenstein&lt;/strong&gt;
+&lt;span&gt;2025&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/sKNHjFmCwkXFSORR9vyVTmsD6fy.jpg" alt="Locandina di Fury" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;Fury&lt;/strong&gt;
+&lt;span&gt;2014&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/4pRXqT7wQmoH5sH6Z4WYmbAFG4t.jpg" alt="Locandina di Gravity" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;Gravity&lt;/strong&gt;
+&lt;span&gt;2013&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/sbKoZGcyDHEhOQ6VntxP3jEJnIs.jpg" alt="Locandina di Heat" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;Heat&lt;/strong&gt;
+&lt;span&gt;1995&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/nJlQSkJAcNTOMo5EH1GikEX7df1.jpg" alt="Locandina di I, Robot" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;I, Robot&lt;/strong&gt;
+&lt;span&gt;2004&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/bMKiLh0mES4Uiococ240lbbTGXQ.jpg" alt="Locandina di Interstellar" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;Interstellar&lt;/strong&gt;
+&lt;span&gt;2014&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/nmSf3vuxNtjy2sXBjNyrAqordrm.jpg" alt="Locandina di Judge Dredd" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;Judge Dredd&lt;/strong&gt;
+&lt;span&gt;1995&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/eWNModkddyX33ZyX1E0bhgzyaMo.jpg" alt="Locandina di Lock Up" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;Lock Up&lt;/strong&gt;
+&lt;span&gt;1989&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/eAZytDr3dmq8q12tMamX601xkgf.jpg" alt="Locandina di Long Distance" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;Long Distance&lt;/strong&gt;
+&lt;span&gt;2024&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/oQIITXMMp9mEckfFst5hySZ8DAz.jpg" alt="Locandina di Lucy" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;Lucy&lt;/strong&gt;
+&lt;span&gt;2014&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/gcoYF3jguCglMhyMy8RKEMMfU9M.jpg" alt="Locandina di Maze Runner: The Death Cure" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;Maze Runner: The Death Cure&lt;/strong&gt;
+&lt;span&gt;2018&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/uaNxsWuNFDjfqrR37Cm0JGkM22o.jpg" alt="Locandina di Maze Runner: The Scorch Trials" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;Maze Runner: The Scorch Trials&lt;/strong&gt;
+&lt;span&gt;2015&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/kvuBaoDMGP2Tqd29Ng9dZUMGzQ3.jpg" alt="Locandina di Midway" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;Midway&lt;/strong&gt;
+&lt;span&gt;2019&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/8EUnGlnPlleaNHt5dLGPK5GubQT.jpg" alt="Locandina di Minority Report" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;Minority Report&lt;/strong&gt;
+&lt;span&gt;2002&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/y90zRKir3o4UwlRRocNP7G8eTbC.jpg" alt="Locandina di Moon" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;Moon&lt;/strong&gt;
+&lt;span&gt;2009&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/rFl1MCcqwnkfaVUYB0GxDhx0UJK.jpg" alt="Locandina di Oblivion" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;Oblivion&lt;/strong&gt;
+&lt;span&gt;2013&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/5JgpKhwrdfoBDjb1zi9F7aDNL0P.jpg" alt="Locandina di Over the Top" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;Over the Top&lt;/strong&gt;
+&lt;span&gt;1987&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/pntX3eO4CmQmYjYBB6ZEkVgcfeE.jpg" alt="Locandina di Passengers" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;Passengers&lt;/strong&gt;
+&lt;span&gt;2016&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/5AMWEni6M5zPp9Ea3YSYvyLVZ2v.jpg" alt="Locandina di Pirates of Silicon Valley" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;Pirates of Silicon Valley&lt;/strong&gt;
+&lt;span&gt;1999&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/x0jBnUaKDxVYUI1myQ1MRiq6uMJ.jpg" alt="Locandina di Prey" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;Prey&lt;/strong&gt;
+&lt;span&gt;2022&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/23jgaBZeiUOEm7MrayQh5eNnqV3.jpg" alt="Locandina di Project Almanac" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;Project Almanac&lt;/strong&gt;
+&lt;span&gt;2015&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/rFljUdOozFEv6HDHIFpFvcYW0ec.jpg" alt="Locandina di Project Gemini" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;Project Gemini&lt;/strong&gt;
+&lt;span&gt;2022&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/mRV0Ac9EJuMRsEso9fBbJr4lExZ.jpg" alt="Locandina di Rambo: First Blood Part II" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;Rambo: First Blood Part II&lt;/strong&gt;
+&lt;span&gt;1985&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/qWuUZ58TgYHgoNVlxIPtO60CIFW.jpg" alt="Locandina di Replicas" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;Replicas&lt;/strong&gt;
+&lt;span&gt;2018&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/h7oBhsEsiHUgZ1uflyqBafB6SoB.jpg" alt="Locandina di Revolution OS" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;Revolution OS&lt;/strong&gt;
+&lt;span&gt;2001&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/yHPksncwQ3l9ZiKiArvgcU1dVig.jpg" alt="Locandina di Saving Private Ryan" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;Saving Private Ryan&lt;/strong&gt;
+&lt;span&gt;1998&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/txKS08ERGr4kpkWhyrubue0NU08.jpg" alt="Locandina di Self/less" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;Self/less&lt;/strong&gt;
+&lt;span&gt;2015&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/bSG0s4NlA5xWYrQl8JhPysfL2le.jpg" alt="Locandina di Sneakers" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;Sneakers&lt;/strong&gt;
+&lt;span&gt;1992&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/FJQ1gyiP9AxjQoZEbLNSOpHkIz.jpg" alt="Locandina di Sniper: The White Raven" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;Sniper: The White Raven&lt;/strong&gt;
+&lt;span&gt;2022&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/vBY8NPCRztFxyFdkUanQ1U0kkUP.jpg" alt="Locandina di Soulm8te" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;Soulm8te&lt;/strong&gt;
+&lt;span&gt;2026&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/cPjreWNgAdhGFN8rfNb6KIzpmjj.jpg" alt="Locandina di Source Code" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;Source Code&lt;/strong&gt;
+&lt;span&gt;2011&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/4Fr3lDzTUQSgNr9BvecxI46FkH3.jpg" alt="Locandina di Sunshine" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;Sunshine&lt;/strong&gt;
+&lt;span&gt;2007&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/s8JXiMG0skg5onZi49d7n2nuXjs.jpg" alt="Locandina di Supergirl" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;Supergirl&lt;/strong&gt;
+&lt;span&gt;2026&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/3nag9eCEMIo4yVZD7sKLodEPe8T.jpg" alt="Locandina di T-34" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;T-34&lt;/strong&gt;
+&lt;span&gt;2018&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/9JNL4FQbk7fmCUShL5BnPkvmV3N.jpg" alt="Locandina di Takedown" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;Takedown&lt;/strong&gt;
+&lt;span&gt;2000&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/orzgtkWWEHlSMcFm1p74ZvGqdz0.jpg" alt="Locandina di Terminator 2: Judgment Day" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;Terminator 2: Judgment Day&lt;/strong&gt;
+&lt;span&gt;1991&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/1pFF5hnaXmePuqAnFkDAeJlZiij.jpg" alt="Locandina di The 6th Day" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;The 6th Day&lt;/strong&gt;
+&lt;span&gt;2000&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/lP0SVWzHx6hto4aQcY2V7c5E6lD.jpg" alt="Locandina di The Astronaut" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;The Astronaut&lt;/strong&gt;
+&lt;span&gt;2025&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/nqz2Jbwn34G9FaGsHuC89LLWUBX.jpg" alt="Locandina di The Book of Eli" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;The Book of Eli&lt;/strong&gt;
+&lt;span&gt;2010&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/fvIEpbgUS45JLZg6OZpq6ke9wOI.jpg" alt="Locandina di The Code" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;The Code&lt;/strong&gt;
+&lt;span&gt;2001&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/1Avvy9i4cJTZeZr4KVkkmDkRiao.jpg" alt="Locandina di The Crow" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;The Crow&lt;/strong&gt;
+&lt;span&gt;1994&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/7IU0AhsnulBMEGauba755Snhcy4.jpg" alt="Locandina di The Gorge" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;The Gorge&lt;/strong&gt;
+&lt;span&gt;2025&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/ic1Ojv8jurZn4dFywHPBrvXMduf.jpg" alt="Locandina di The Martian" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;The Martian&lt;/strong&gt;
+&lt;span&gt;2015&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/3vmTUXJHlKkvenf8G35dr5HlTEh.jpg" alt="Locandina di The Matrix" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;The Matrix&lt;/strong&gt;
+&lt;span&gt;1999&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/jUbxPjUpRFh7wQ64wUIwV63rTAY.jpg" alt="Locandina di The Maze Runner" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;The Maze Runner&lt;/strong&gt;
+&lt;span&gt;2014&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/lBKJhxNyWZPOx7X0w9XxJRYDvUQ.jpg" alt="Locandina di The Running Man" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;The Running Man&lt;/strong&gt;
+&lt;span&gt;1987&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/egYy9UMaxWh0mT1RwrWlqD8y9PJ.jpg" alt="Locandina di The Score" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;The Score&lt;/strong&gt;
+&lt;span&gt;2001&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/evrZO4Uf9vSPeSy4dHIFfe764Qy.jpg" alt="Locandina di The Specialist" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;The Specialist&lt;/strong&gt;
+&lt;span&gt;1994&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/ua08j85nZkzxks7wFPpPeNy7fav.jpg" alt="Locandina di The Tank" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;The Tank&lt;/strong&gt;
+&lt;span&gt;2025&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/3oi7iQwFwSALSsZRtAOnRX4WUPp.jpg" alt="Locandina di The Terminator" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;The Terminator&lt;/strong&gt;
+&lt;span&gt;1984&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/kFyUFXX9dx5sXRYCqjXaM6z1zii.jpg" alt="Locandina di The Thin Red Line" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;The Thin Red Line&lt;/strong&gt;
+&lt;span&gt;1998&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/8POAZwZpp24l1IgKKM8ZRAQ2kid.jpg" alt="Locandina di The Wall" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;The Wall&lt;/strong&gt;
+&lt;span&gt;2017&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/tXuQCgx69DxVgeTsU0TkruR3i9O.jpg" alt="Locandina di The Wandering Earth" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;The Wandering Earth&lt;/strong&gt;
+&lt;span&gt;2019&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/4jofwwjYk7y5ACheSnWSzsAy5p0.jpg" alt="Locandina di Total Recall" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;Total Recall&lt;/strong&gt;
+&lt;span&gt;1990&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/5Ce66nOzkHUz5IyoOqpWgtjRXRB.jpg" alt="Locandina di Transcendence" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;Transcendence&lt;/strong&gt;
+&lt;span&gt;2014&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/dIpU7KGjDMYZBj3mz9jCQeuhw7f.jpg" alt="Locandina di U-571" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;U-571&lt;/strong&gt;
+&lt;span&gt;2000&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/uBdU5jMKzGJ61EGQchP672da3gD.jpg" alt="Locandina di Vesper" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;Vesper&lt;/strong&gt;
+&lt;span&gt;2022&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/2Dt8yJHxK2HXwA5jMJCcRQxLZh4.jpg" alt="Locandina di Voyagers" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;Voyagers&lt;/strong&gt;
+&lt;span&gt;2021&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/30t19PpvZ3GVw9nRsn7TjZh5qEr.jpg" alt="Locandina di War Machine" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;War Machine&lt;/strong&gt;
+&lt;span&gt;2026&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/6h3KVwIyPCh1pzS4mchjuUBgZ17.jpg" alt="Locandina di We Are Legion: The Story of the Hacktivists" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;We Are Legion: The Story of the Hacktivists&lt;/strong&gt;
+&lt;span&gt;2012&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="film-card"&gt;
+&lt;img class="film-poster" src="https://image.tmdb.org/t/p/w500/w2O1Ks8BIGqVVhZ6LtZr00GAQkp.jpg" alt="Locandina di World War Z" loading="lazy"&gt;
+&lt;div class="film-info"&gt;
+&lt;strong&gt;World War Z&lt;/strong&gt;
+&lt;span&gt;2013&lt;/span&gt;
+&lt;/div&gt;
+&lt;/article&gt;
+&lt;/div&gt;
+&lt;style&gt;
+.film-grid {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+gap: 22px 16px;
+margin: 24px 0;
+}
+.film-card {
+min-width: 0;
+overflow: hidden;
+}
+.film-poster {
+display: block;
+width: 100%;
+aspect-ratio: 2 / 3;
+object-fit: cover;
+border-radius: 9px;
+background: var(--card-background, #e8e8e8);
+}
+.film-poster-placeholder {
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 2.5rem;
+}
+.film-info {
+display: flex;
+flex-direction: column;
+gap: 4px;
+padding-top: 9px;
+font-size: 0.9rem;
+overflow-wrap: anywhere;
+}
+.film-info span {
+opacity: 0.7;
+}
+&lt;/style&gt;
+&lt;!-- TRAKT_FILMS_END --&gt;</description></item><item><title>Search</title><link>https://wifi-revenge.github.io/search/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://wifi-revenge.github.io/search/</guid><description/></item></channel></rss>
